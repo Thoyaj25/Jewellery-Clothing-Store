@@ -55,9 +55,9 @@ export default function ShoppingAssistant() {
       {open && (
         <section
           aria-label="ULTIMA Shopping Assistant"
-          className="mb-3 flex max-h-[min(70dvh,520px)] w-[min(340px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-amber-500/40 bg-zinc-950 text-white shadow-2xl"
+          className="mb-3 flex max-h-[min(55dvh,420px)] sm:max-h-[min(70dvh,520px)] w-[min(340px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-amber-500/40 bg-zinc-950 text-white shadow-2xl"
         >
-          <div className="flex items-center justify-between border-b border-amber-500/30 bg-gradient-to-r from-zinc-950 via-amber-950/40 to-zinc-950 px-4 py-4">
+          <div className="flex items-center justify-between border-b border-amber-500/30 bg-gradient-to-r from-zinc-950 via-amber-950/40 to-zinc-950 px-3 py-3 sm:px-4 sm:py-4">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-full border border-amber-400 bg-gradient-to-br from-amber-200 to-amber-600 text-xl text-black">
                 ◆
@@ -81,7 +81,7 @@ export default function ShoppingAssistant() {
             </button>
           </div>
 
-          <div className="space-y-4 overflow-y-auto bg-gradient-to-b from-zinc-950 to-stone-950 p-4">
+          <div className="min-h-0 space-y-3 overflow-y-auto overscroll-contain bg-gradient-to-b from-zinc-950 to-stone-950 p-3 sm:space-y-4 sm:p-4">
             <div className="max-w-[95%] rounded-2xl rounded-tl-sm border border-amber-500/20 bg-zinc-800/80 p-3 shadow-sm">
               <p className="text-sm leading-relaxed text-amber-50">
                 Namaste! 👋 I&apos;m ULTIMA, your shopping companion.
@@ -100,7 +100,7 @@ export default function ShoppingAssistant() {
                   type="button"
                   onClick={() => setSelected(index)}
                   aria-pressed={selected === index}
-                  className="min-h-14 rounded-xl border border-amber-600/40 bg-gradient-to-br from-stone-900 to-zinc-950 p-3 text-left text-xs font-medium leading-relaxed text-amber-100 transition hover:border-amber-300 hover:bg-amber-900/20 focus-visible:outline-2 focus-visible:outline-amber-400 aria-pressed:border-amber-300 aria-pressed:bg-amber-900/30"
+                  className="min-h-12 sm:min-h-14 rounded-xl border border-amber-600/40 bg-gradient-to-br from-stone-900 to-zinc-950 p-3 text-left text-xs font-medium leading-relaxed text-amber-100 transition hover:border-amber-300 hover:bg-amber-900/20 focus-visible:outline-2 focus-visible:outline-amber-400 aria-pressed:border-amber-300 aria-pressed:bg-amber-900/30"
                 >
                   {question.label}
                 </button>

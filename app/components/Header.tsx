@@ -2,26 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "../context/CartProvider";
 import { useWishlist } from "../context/WishlistProvider";
 
 export default function Header() {
-  const { totalCount } = useCart();
+  const { totalCount, mounted } = useCart();
   const { totalCount: wishlistCount, mounted: wishlistMounted } = useWishlist();
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Prevent hydration mismatch
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const handleMount = () => {
-      setMounted(true);
-    };
-    handleMount();
-  }, []);
 
   return (
     <header className="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-amber-600/20">
