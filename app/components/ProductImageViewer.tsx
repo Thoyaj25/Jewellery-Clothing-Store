@@ -75,6 +75,7 @@ export default function ProductImageViewer({ src, alt }: Props) {
               src={src}
               alt={alt}
               fill
+              unoptimized
               sizes="100vw"
               className="object-contain"
             />
