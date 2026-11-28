@@ -28,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const collectionPages: MetadataRoute.Sitemap = [
-    ...JEWELLERY_COLLECTIONS.filter((name) => name !== "Bridal Sets"),
+    ...JEWELLERY_COLLECTIONS,
     "Other Jewellery",
   ].map((collection) => ({
     url: `${BASE_URL}/jewellery?collection=${encodeURIComponent(collection)}`,
