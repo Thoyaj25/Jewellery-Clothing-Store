@@ -115,7 +115,7 @@ export default function ContactPage() {
         {/* Google Maps Section */}
         <div className="mt-16">
           <h2 className="text-4xl text-white font-light text-center mb-8">
-            Visit Our Store
+            Shop Our Online Store
           </h2>
 
           <div className="overflow-hidden rounded-3xl border border-amber-600/20 shadow-2xl">

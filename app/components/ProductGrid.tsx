@@ -93,6 +93,7 @@ export default function ProductGrid({
       const transcript = event.results[0]?.[0]?.transcript;
       if (transcript) {
         setSearch(transcript);
+        setCurrentPage(1);
         setVoiceMessage("");
       }
     };
@@ -145,8 +146,11 @@ export default function ProductGrid({
     normalizedInitialCategory
   );
   const [sort, setSort] = useState("default");
+  const [currentPage, setCurrentPage] = useState(1);
+  const PAGE_SIZE = 12;
 
   function clearAllFilters() {
+    setCurrentPage(1);
     recognitionRef.current?.abort();
     setListening(false);
     setVoiceMessage("");
@@ -204,6 +208,15 @@ export default function ProductGrid({
   });
 
 
+  const totalPages = Math.max(
+    1, Math.ceil(sortedProducts.length / PAGE_SIZE)
+  );
+  const activePage = Math.min(currentPage, totalPages);
+  const startIndex = (activePage - 1) * PAGE_SIZE;
+  const paginatedProducts = sortedProducts.slice(
+    startIndex, startIndex + PAGE_SIZE
+  );
+
   return (
     <>
 
@@ -219,7 +232,10 @@ export default function ProductGrid({
         <select
           id="collection-category"
           value={category}
-          onChange={(e) => setCategory(e.target.value)}
+          onChange={(e) => {
+            setCategory(e.target.value);
+            setCurrentPage(1);
+          }}
           className="
             w-full rounded-lg
             border border-amber-600/50
@@ -254,7 +270,10 @@ export default function ProductGrid({
                 name,
                 image,
               }))}
-              onResults={setVisualMatches}
+              onResults={(matches) => {
+                setVisualMatches(matches);
+                setCurrentPage(1);
+              }}
             />
           </Suspense>
         )}
@@ -268,7 +287,10 @@ export default function ProductGrid({
             aria-label="Search products"
             placeholder="Search for jewellery, clothing..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
             className="min-w-0 flex-1 rounded-full border border-amber-600/30 bg-black/40 px-4 py-3 text-white placeholder-gray-500 focus:border-amber-600 focus:outline-none md:px-6 md:py-4"
           />
           <button
@@ -304,7 +326,10 @@ export default function ProductGrid({
             <span>Sort by</span>
             <select
               value={sort}
-              onChange={(e) => setSort(e.target.value)}
+              onChange={(e) => {
+                setSort(e.target.value);
+                setCurrentPage(1);
+              }}
               className="bg-black/60 border border-amber-600/30 rounded-full px-4 py-2 text-white focus:outline-none focus:border-amber-600"
             >
               <option value="default">Default</option>
@@ -332,7 +357,9 @@ export default function ProductGrid({
         role="status"
         className="mb-5 text-sm text-zinc-400"
       >
-        Showing {sortedProducts.length} of {products.length} products
+        Showing {sortedProducts.length === 0 ? 0 : startIndex + 1}
+        {"–"}{Math.min(startIndex + PAGE_SIZE, sortedProducts.length)}
+        {" of "}{sortedProducts.length} products
       </p>
 
       {/* Reset all shopping filters */}
@@ -379,7 +406,7 @@ export default function ProductGrid({
           ">
 
             {
-              sortedProducts.map((product, index) => (
+              paginatedProducts.map((product, index) => (
 
                 <ProductCard
                   key={product.id}
@@ -395,6 +422,48 @@ export default function ProductGrid({
         )
       }
 
+      {totalPages > 1 && (
+        <nav
+          aria-label="Product pagination"
+          className="mt-10 flex flex-wrap items-center justify-center gap-2"
+        >
+          <button
+            type="button"
+            disabled={activePage === 1}
+            onClick={() => setCurrentPage(activePage - 1)}
+            className="rounded-lg border border-amber-600/50 px-4 py-2 text-amber-400 disabled:opacity-40"
+          >
+            Previous
+          </button>
+
+          {Array.from({ length: totalPages }, (_, i) => i + 1)
+            .map((page) => (
+              <button
+                key={page}
+                type="button"
+                aria-label={`Page ${page}`}
+                aria-current={activePage === page ? "page" : undefined}
+                onClick={() => setCurrentPage(page)}
+                className={`rounded-lg border border-amber-600/50 px-4 py-2 ${
+                  activePage === page
+                    ? "bg-amber-500 text-black"
+                    : "text-amber-400 hover:bg-amber-900/30"
+                }`}
+              >
+                {page}
+              </button>
+            ))}
+
+          <button
+            type="button"
+            disabled={activePage === totalPages}
+            onClick={() => setCurrentPage(activePage + 1)}
+            className="rounded-lg border border-amber-600/50 px-4 py-2 text-amber-400 disabled:opacity-40"
+          >
+            Next
+          </button>
+        </nav>
+      )}
     </>
   );
 }

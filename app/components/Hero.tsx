@@ -21,10 +21,10 @@ export default function Hero() {
 
         <h1 className="flex flex-col gap-2 font-serif">
           <span className="block text-5xl font-light tracking-tight text-white md:text-7xl">
-            Timeless Style
+            Elegant Jewellery
           </span>
           <span className="block text-5xl font-light tracking-tight text-amber-500 md:text-7xl">
-            Beautifully Yours
+            & Indian Fashion
           </span>
         </h1>
 

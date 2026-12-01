@@ -13,7 +13,7 @@ export default function WebsiteQRCode() {
         </h2>
 
         <p className="text-gray-400 text-sm sm:text-base mb-6">
-          Scan the QR code with your phone to visit our store.
+          Scan the QR code with your phone to shop our online collections.
         </p>
 
         <div className="inline-flex rounded-2xl bg-white p-4 shadow-lg">
