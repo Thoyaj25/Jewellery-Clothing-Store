@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent, analyticsItem } from "@/src/lib/analytics";
+
 import React, {
   createContext,
   useContext,
@@ -86,6 +88,14 @@ export function CartProvider({
     item: Omit<CartItem, "quantity">,
     qty = 1
   ) => {
+    trackEvent("add_to_cart", {
+      ecommerce: {
+        currency: "INR",
+        value: item.price * qty,
+        items: [analyticsItem({ ...item, quantity: qty })],
+      },
+    });
+
     setItems((prev) => {
       const existing = prev.find(
         (p) => String(p.id) === String(item.id)

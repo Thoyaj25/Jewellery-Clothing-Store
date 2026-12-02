@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent } from "@/src/lib/analytics";
+
 import React from "react";
 import { useCart } from "@/app/context/CartProvider";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/app/components/SocialIcons";
@@ -45,6 +47,10 @@ export default function OrderButtons({
     if (!whatsappNumber) return;
     const msg = buildMessage();
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    trackEvent("whatsapp_click", {
+      item_id: String(product.id),
+      page_path: window.location.pathname,
+    });
     window.open(url, "_blank");
   };
 

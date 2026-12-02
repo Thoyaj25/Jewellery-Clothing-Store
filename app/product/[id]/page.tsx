@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 
 import { getProducts } from "@/src/lib/getProducts";
 import AddToCart from "@/app/components/AddToCart";
+import ProductViewTracker from "@/app/components/ProductViewTracker";
 import ProductImageViewer from "@/app/components/ProductImageViewer";
 import OrderButtons from "@/app/components/OrderButtons";
 import WishlistButton from "@/app/components/WishlistButton";
@@ -136,6 +137,7 @@ export default async function ProductById({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-12">
+      <ProductViewTracker id={product.id} name={product.name} price={price} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

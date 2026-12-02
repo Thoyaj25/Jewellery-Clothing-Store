@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent, analyticsItem } from "@/src/lib/analytics";
+
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useCart } from "../context/CartProvider";
@@ -74,6 +76,22 @@ export default function CheckoutPage() {
   const [confirmedOrderReference, setConfirmedOrderReference] = useState<string | null>(null);
   const submissionKeyRef = useRef<string | null>(null);
   const submissionFingerprintRef = useRef<string | null>(null);
+
+  const checkoutTracked = useRef(false);
+
+  useEffect(() => {
+    if (!mounted || items.length === 0 || checkoutTracked.current) return;
+
+    checkoutTracked.current = true;
+
+    trackEvent("begin_checkout", {
+      ecommerce: {
+        currency: "INR",
+        value: totalPrice,
+        items: items.map(analyticsItem),
+      },
+    });
+  }, [mounted, items, totalPrice]);
 
   if (!mounted) {
     return (
@@ -182,6 +200,14 @@ export default function CheckoutPage() {
       }
 
       const { orderReference, totalAmount } = result.order;
+
+      if (result.order.existing === false) {
+        trackEvent("generate_lead", {
+          lead_source: "website_checkout",
+          currency: "INR",
+          value: Number(totalAmount),
+        });
+      }
 
       const lines = [
         "Hello Ultimate Collections! I have submitted an order request through your website.",
