@@ -185,8 +185,8 @@ export default async function JewelleryPage({
             </p>
           ) : (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {selected.products.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {selected.products.map((product, index) => (
+                <ProductCard key={product.id} product={product} priorityImage={index === 0} />
               ))}
             </div>
           )}
