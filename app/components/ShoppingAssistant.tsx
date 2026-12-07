@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import ShoppingProductFinder from "./ShoppingProductFinder";
 
 const questions = [
   {
@@ -44,6 +45,7 @@ const questions = [
 
 export default function ShoppingAssistant() {
   const [open, setOpen] = useState(false);
+  const [finderOpen, setFinderOpen] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
 
   return (
@@ -89,53 +91,75 @@ export default function ShoppingAssistant() {
               </p>
             </div>
 
-            <p className="text-[10px] font-bold tracking-widest text-amber-300">
-              EXPLORE OUR SERVICES
-            </p>
-
-            <div className="grid grid-cols-2 gap-2">
-              {questions.map((question, index) => (
-                <button
-                  key={question.label}
-                  type="button"
-                  onClick={() => setSelected(index)}
-                  aria-pressed={selected === index}
-                  className="min-h-12 sm:min-h-14 rounded-xl border border-amber-600/40 bg-gradient-to-br from-stone-900 to-zinc-950 p-3 text-left text-xs font-medium leading-relaxed text-amber-100 transition hover:border-amber-300 hover:bg-amber-900/20 focus-visible:outline-2 focus-visible:outline-amber-400 aria-pressed:border-amber-300 aria-pressed:bg-amber-900/30"
-                >
-                  {question.label}
-                </button>
-              ))}
-            </div>
-
-            {selected !== null && (
-              <div aria-live="polite" className="space-y-3 text-sm">
-                <div className="flex justify-end">
-                  <p className="max-w-[85%] rounded-2xl rounded-tr-sm bg-amber-800/70 px-3 py-2 font-medium text-amber-50">
-                    {questions[selected].label}
-                  </p>
-                </div>
-
-                <div className="max-w-[95%] space-y-3 rounded-2xl rounded-tl-sm border border-amber-500/20 bg-zinc-800/80 p-3">
-                  <p className="leading-relaxed text-zinc-100">
-                    {questions[selected].answer}
-                  </p>
-                  <Link
-                    href={questions[selected].href}
-                    onClick={() => setOpen(false)}
-                    className="inline-block font-semibold text-amber-300 underline underline-offset-4 hover:text-amber-200"
-                  >
-                    {questions[selected].action} →
-                  </Link>
-                </div>
-
+            {finderOpen ? (
+              <ShoppingProductFinder
+                onBack={() => setFinderOpen(false)}
+                onSelect={() => {
+                  setFinderOpen(false);
+                  setOpen(false);
+                }}
+              />
+            ) : (
+              <>
                 <button
                   type="button"
-                  onClick={() => setSelected(null)}
-                  className="w-full rounded-xl border border-amber-500/40 px-3 py-2 font-medium text-amber-300 hover:bg-amber-500/10 focus-visible:outline-2 focus-visible:outline-amber-400"
+                  onClick={() => {
+                    setSelected(null);
+                    setFinderOpen(true);
+                  }}
+                  className="min-h-11 w-full rounded-xl border border-amber-400/70 px-3 py-2 text-left text-sm font-semibold text-amber-100"
                 >
-                  ← Back to Menu
+                  Find a Product
                 </button>
-              </div>
+                <p className="text-[10px] font-bold tracking-widest text-amber-300">
+                  EXPLORE OUR SERVICES
+                </p>
+
+                <div className="grid grid-cols-2 gap-2">
+                  {questions.map((question, index) => (
+                    <button
+                      key={question.label}
+                      type="button"
+                      onClick={() => setSelected(index)}
+                      aria-pressed={selected === index}
+                      className="min-h-12 sm:min-h-14 rounded-xl border border-amber-600/40 bg-gradient-to-br from-stone-900 to-zinc-950 p-3 text-left text-xs font-medium leading-relaxed text-amber-100 transition hover:border-amber-300 hover:bg-amber-900/20 focus-visible:outline-2 focus-visible:outline-amber-400 aria-pressed:border-amber-300 aria-pressed:bg-amber-900/30"
+                    >
+                      {question.label}
+                    </button>
+                  ))}
+                </div>
+
+                {selected !== null && (
+                  <div aria-live="polite" className="space-y-3 text-sm">
+                    <div className="flex justify-end">
+                      <p className="max-w-[85%] rounded-2xl rounded-tr-sm bg-amber-800/70 px-3 py-2 font-medium text-amber-50">
+                        {questions[selected].label}
+                      </p>
+                    </div>
+
+                    <div className="max-w-[95%] space-y-3 rounded-2xl rounded-tl-sm border border-amber-500/20 bg-zinc-800/80 p-3">
+                      <p className="leading-relaxed text-zinc-100">
+                        {questions[selected].answer}
+                      </p>
+                      <Link
+                        href={questions[selected].href}
+                        onClick={() => setOpen(false)}
+                        className="inline-block font-semibold text-amber-300 underline underline-offset-4 hover:text-amber-200"
+                      >
+                        {questions[selected].action} →
+                      </Link>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelected(null)}
+                      className="w-full rounded-xl border border-amber-500/40 px-3 py-2 font-medium text-amber-300 hover:bg-amber-500/10 focus-visible:outline-2 focus-visible:outline-amber-400"
+                    >
+                      ← Back to Menu
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </section>
