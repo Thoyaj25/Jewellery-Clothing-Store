@@ -1,4 +1,4 @@
-import { getProducts } from "@/src/lib/getProducts";
+import { getProducts, isGeneratedProductCopy } from "@/src/lib/getProducts";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +40,14 @@ export async function GET() {
           product.description?.trim() ||
           `${product.name} from Ultimate Collections.`;
 
+        // Merchant Center requires AI-written descriptions to identify their source.
+        const descriptionXml = isGeneratedProductCopy(product)
+          ? `<g:structured_description>
+        <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>
+        <g:content>${escapeXml(description)}</g:content>
+      </g:structured_description>`
+          : `<g:description>${escapeXml(description)}</g:description>`;
+
         const availability =
           Number(product.stockQuantity) > 0
             ? "in_stock"
@@ -49,7 +57,7 @@ export async function GET() {
     <item>
       <g:id>${escapeXml(product.id)}</g:id>
       <g:title>${escapeXml(product.name)}</g:title>
-      <g:description>${escapeXml(description)}</g:description>
+      ${descriptionXml}
       <g:link>${escapeXml(link)}</g:link>
       <g:image_link>${escapeXml(image)}</g:image_link>
       <g:price>${Number(product.price).toFixed(2)} INR</g:price>

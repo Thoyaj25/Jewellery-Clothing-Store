@@ -152,7 +152,9 @@ export default async function ProductById({ params }: Props) {
             alt={product.name}
             width={600}
             height={600}
-            priority
+            sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 767px) calc(100vw - 3rem), (max-width: 1151px) calc(50vw - 2.5rem), 33.5rem"
+            loading="eager"
+            fetchPriority="high"
             className="h-[300px] w-full rounded-lg object-cover sm:h-[420px]"
           />
 
