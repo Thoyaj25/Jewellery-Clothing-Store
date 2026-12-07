@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getProducts, createProduct } from "@/src/services/productService";
+import { getVisibleProducts, createProduct } from "@/src/services/productService";
 import { requireAdmin } from "@/src/lib/requireAdmin";
 import { validateStockQuantity } from "@/src/lib/validateStockQuantity";
 
@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
     const hasMin = minValue !== null && !Number.isNaN(minValue);
     const hasMax = maxValue !== null && !Number.isNaN(maxValue);
 
-    let products = await getProducts();
+    let products = await getVisibleProducts();
 
     if (q) {
       const normalizedQuery = q.toLowerCase();

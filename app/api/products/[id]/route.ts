@@ -40,7 +40,7 @@ function postgresErrorCode(error: unknown): string | undefined {
 }
 
 export async function GET(
-  req: NextRequest,
+  _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
   try {
@@ -56,7 +56,7 @@ export async function GET(
 
     const product = await getProductById(id);
 
-    if (!product) {
+    if (!product || product.isVisible !== true) {
       return NextResponse.json(
         { error: "Product not found" },
         { status: 404 }
