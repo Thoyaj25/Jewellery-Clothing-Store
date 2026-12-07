@@ -66,9 +66,9 @@ async function HomeContent() {
 
             <div className="text-center">
               <div className="text-4xl mb-4">✦</div>
-              <h3 className="text-xl font-light mb-2">Fast Delivery</h3>
+              <h3 className="text-xl font-light mb-2">Shipping Costs</h3>
               <p className="text-gray-400">
-                Quick shipping to your doorstep
+                ₹100 shipping on orders below ₹2,000. Free shipping on orders of ₹2,000 or more, subject to delivery availability.
               </p>
             </div>
 

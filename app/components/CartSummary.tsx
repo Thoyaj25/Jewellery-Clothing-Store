@@ -45,11 +45,10 @@ export default function CartSummary({
       {subtotal < 2000 && (
         <div className="mb-6 rounded-lg border border-blue-700 bg-blue-900/30 p-3">
           <p className="text-sm text-blue-300">
-            🎉 Free shipping on orders of ₹2,000 or more
+            Free shipping on orders of ₹2,000 or more, subject to delivery availability.
           </p>
           <p className="mt-1 text-xs text-blue-400">
-            Add ₹{(2000 - subtotal).toLocaleString("en-IN")} more to unlock
-            free shipping
+            Add ₹{(2000 - subtotal).toLocaleString("en-IN")} more to reach the free-shipping threshold.
           </p>
         </div>
       )}
@@ -71,9 +70,10 @@ export default function CartSummary({
       </div>
 
       <div className="mt-6 space-y-2 border-t border-zinc-700 pt-6 text-center text-xs text-zinc-400">
-        <p>✓ Secure checkout</p>
-        <p>✓ 30-day returns</p>
-        <p>✓ Fast delivery</p>
+        <p>Payment and delivery details confirmed on WhatsApp</p>
+        <Link href="/returns-refunds" className="underline underline-offset-2">
+          See returns and exchanges policy
+        </Link>
       </div>
     </div>
   );

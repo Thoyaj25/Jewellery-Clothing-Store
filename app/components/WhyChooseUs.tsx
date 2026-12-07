@@ -7,13 +7,13 @@ export default function WhyChooseUs() {
     },
     {
       icon: "🚀",
-      title: "Fast Delivery",
-      description: "Quick shipping across India with real-time tracking",
+      title: "Delivery Updates",
+      description: "We confirm delivery availability and estimated timing on WhatsApp.",
     },
     {
       icon: "🛡️",
-      title: "Secure Payments",
-      description: "Safe and encrypted payment gateway with multiple options",
+      title: "Payment Confirmation",
+      description: "We confirm payment details on WhatsApp after reviewing your order request.",
     },
     {
       icon: "👥",
