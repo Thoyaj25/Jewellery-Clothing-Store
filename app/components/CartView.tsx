@@ -1,5 +1,6 @@
 "use client";
 
+import { getShippingCharge } from "@/src/lib/shipping";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "../context/CartProvider";
@@ -72,10 +73,7 @@ export default function CartView() {
     );
   }
 
-  // Calculate shipping
-  const FREE_SHIPPING_THRESHOLD = 2000;
-  const SHIPPING_COST =
-    totalPrice >= FREE_SHIPPING_THRESHOLD ? 0 : 100;
+  const shippingCost = getShippingCharge(totalPrice);
 
   if (items.length === 0) {
     return (
@@ -157,7 +155,7 @@ export default function CartView() {
         <div className="lg:col-span-1">
           <CartSummary
             subtotal={totalPrice}
-            shippingCost={SHIPPING_COST}
+            shippingCost={shippingCost}
             itemCount={totalCount}
           />
         </div>

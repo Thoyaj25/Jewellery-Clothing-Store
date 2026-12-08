@@ -1,5 +1,6 @@
 "use client";
 
+import { getShippingCharge } from "@/src/lib/shipping";
 import { trackEvent, analyticsItem } from "@/src/lib/analytics";
 
 import Link from "next/link";
@@ -7,8 +8,6 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { useCart } from "../context/CartProvider";
 import { getDiwaliDiscount } from "@/src/lib/diwaliOffer";
 
-const FREE_SHIPPING_THRESHOLD = 2000;
-const SHIPPING_COST = 100;
 
 export default function CheckoutPage() {
   const { items, totalPrice, mounted } = useCart();
@@ -128,8 +127,7 @@ export default function CheckoutPage() {
     );
   }
 
-  const shippingCost =
-    totalPrice >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+  const shippingCost = getShippingCharge(totalPrice);
   const diwaliDiscount = getDiwaliDiscount(totalPrice);
   const total = totalPrice + shippingCost - diwaliDiscount;
 
