@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import CustomerReviewForm from "./CustomerReviewForm";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/reviews" },
+};
 
 export default function ReviewsPage() {
   const enabled =
