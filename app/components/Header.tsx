@@ -108,17 +108,25 @@ export default function Header() {
 
             {/* Mobile Menu Toggle */}
             <button
+              type="button"
+              aria-label="Toggle mobile navigation"
+              aria-expanded={mobileMenuOpen}
+              aria-controls={mobileMenuOpen ? "mobile-store-navigation" : undefined}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="uc-mobile-toggle flex w-10 h-10 items-center justify-center rounded-full hover:bg-amber-600/10 transition"
             >
-              <span className="text-xl">☰</span>
+              <span aria-hidden="true" className="text-xl">☰</span>
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav className="uc-mobile-nav mt-4 pb-4 flex flex-col gap-3 border-t border-amber-600/20 pt-4">
+          <nav
+            id="mobile-store-navigation"
+            aria-label="Mobile navigation"
+            className="uc-mobile-nav mt-4 pb-4 flex flex-col gap-3 border-t border-amber-600/20 pt-4"
+          >
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
