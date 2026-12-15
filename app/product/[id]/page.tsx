@@ -145,7 +145,7 @@ export default async function ProductById({ params }: Props) {
         }}
       />
 
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 md:!grid-cols-2">
         <div>
           <Image
             src={product.image}
@@ -155,7 +155,7 @@ export default async function ProductById({ params }: Props) {
             sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 767px) calc(100vw - 3rem), (max-width: 1151px) calc(50vw - 2.5rem), 33.5rem"
             loading="eager"
             fetchPriority="high"
-            className="h-[300px] w-full rounded-lg object-cover sm:h-[420px]"
+            className="h-[300px] w-full rounded-lg object-cover sm:!h-[420px]"
           />
 
           <ProductImageViewer
