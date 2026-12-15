@@ -1,3 +1,4 @@
+import { getShippingCharge } from "@/src/lib/shipping";
 import { NextResponse } from "next/server";
 import { createHmac } from "node:crypto";
 import { query, withTransaction } from "@/src/lib/db";
@@ -147,7 +148,7 @@ export async function POST(request: Request) {
       });
 
       const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
-      const shippingAmount = subtotal >= 2000 ? 0 : 100;
+      const shippingAmount = getShippingCharge(subtotal);
       const diwaliDiscount = getDiwaliDiscount(subtotal);
       const totalAmount = subtotal + shippingAmount - diwaliDiscount;
 

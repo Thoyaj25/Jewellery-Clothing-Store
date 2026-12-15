@@ -3,6 +3,7 @@
 import { trackEvent } from "@/src/lib/analytics";
 
 import React from "react";
+import { buildProductWhatsAppOrderMessage } from "@/src/lib/whatsappOrder";
 import { useCart } from "@/app/context/CartProvider";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/app/components/SocialIcons";
 
@@ -17,35 +18,9 @@ export default function OrderButtons({
 }) {
   const { items } = useCart();
 
-  const buildMessage = () => {
-    const lines: string[] = [];
-    lines.push(`Hello, I would like to order the following items:`);
-
-    // include cart items first
-    if (items.length > 0) {
-      items.forEach((it) => {
-        lines.push(`- ${it.name} (ID: ${it.id}) x ${it.quantity} — ₹${(
-          it.price * it.quantity
-        ).toLocaleString("en-IN")}`);
-      });
-    }
-
-    // include the product page item if it's not in cart
-    const inCart = items.some((it) => String(it.id) === String(product.id));
-    if (!inCart) {
-      lines.push(`- ${product.name} (ID: ${product.id}) x 1 — ₹${product.price.toLocaleString("en-IN")}`);
-    }
-
-    const total = items.reduce((s, it) => s + it.price * it.quantity, 0) + (inCart ? 0 : product.price);
-    lines.push(`Total (approx): ₹${total.toLocaleString("en-IN")}`);
-
-    lines.push(`Please confirm availability and delivery options.`);
-    return lines.join("\n");
-  };
-
   const openWhatsApp = () => {
     if (!whatsappNumber) return;
-    const msg = buildMessage();
+    const msg = buildProductWhatsAppOrderMessage(product, items);
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
     trackEvent("whatsapp_click", {
       item_id: String(product.id),
