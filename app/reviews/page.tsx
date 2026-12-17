@@ -3,6 +3,9 @@ import Link from "next/link";
 import CustomerReviewForm from "./CustomerReviewForm";
 
 export const metadata: Metadata = {
+  title: "Customer Feedback",
+  description:
+    "Visit the Ultimate Collections customer feedback page for jewellery, handbags and Indian fashion orders.",
   alternates: { canonical: "/reviews" },
 };
 
