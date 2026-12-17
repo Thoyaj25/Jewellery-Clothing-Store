@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import ContactEnquiryForm from "@/app/components/ContactEnquiryForm";
 
 export const metadata: Metadata = {
+  title: "Contact Us",
+  description:
+    "Contact Ultimate Collections for help with product enquiries, orders and delivery. Find our contact details or send us a message.",
   alternates: { canonical: "/contact" },
 };
 
