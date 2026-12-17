@@ -23,9 +23,10 @@ export default function WishlistButton({
       <button
         type="button"
         disabled
+        aria-label="Loading wishlist"
         className="mt-4 flex h-12 w-12 items-center justify-center rounded-lg border-0 bg-zinc-800 text-gray-400"
       >
-        <span aria-label="Loading wishlist">♡</span>
+        <span aria-hidden="true">♡</span>
       </button>
     );
   }
@@ -35,6 +36,7 @@ export default function WishlistButton({
   return (
     <button
       type="button"
+      aria-label={`Wishlist: ${product.name}`}
       aria-pressed={wishlisted}
       onClick={() => {
         toggleWishlist(product);

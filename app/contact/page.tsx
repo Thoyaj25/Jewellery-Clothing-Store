@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import ContactEnquiryForm from "@/app/components/ContactEnquiryForm";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (
