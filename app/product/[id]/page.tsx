@@ -8,6 +8,9 @@ import AddToCart from "@/app/components/AddToCart";
 import ProductViewTracker from "@/app/components/ProductViewTracker";
 import ProductImageViewer from "@/app/components/ProductImageViewer";
 import OrderButtons from "@/app/components/OrderButtons";
+import ProductCard from "@/app/components/ProductCard";
+import { getStorefrontCategory } from "@/src/lib/storefrontCategory";
+import { formatINR } from "@/src/lib/formatINR";
 import WishlistButton from "@/app/components/WishlistButton";
 
 export const dynamic = "force-dynamic";
@@ -61,7 +64,7 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${product.name} | ${product.category}`;
+  const title = `${product.name} | ${product.id === 30 ? getStorefrontCategory(product) : product.category}`;
   const description = getProductDescription(product);
   const canonical = `/product/${product.id}`;
 
@@ -124,7 +127,8 @@ export default async function ProductById({ params }: Props) {
     name: product.name,
     description,
     image: [imageUrl],
-    category: product.category,
+    category: getStorefrontCategory(product),
+    sku: String(product.id),
     url: productUrl,
     offers: {
       "@type": "Offer",
@@ -135,13 +139,19 @@ export default async function ProductById({ params }: Props) {
     },
   };
 
+  const category = getStorefrontCategory(product);
+  const sizeEnquiry = ["Kids Wear", "Kurtis", "Sarees", "Handmade Bangles", "Bangles & Kadas", "Other Clothing"].includes(category);
+  const colourEnquiry = /colou?r variations/i.test(product.description ?? "");
+  const related = (await getProducts()).filter((p) => p.id !== product.id && getStorefrontCategory(p) === category && (p.stockQuantity ?? 0) > 0).slice(0, 4);
+  const breadcrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: BASE_URL }, { "@type": "ListItem", position: 2, name: "Products", item: `${BASE_URL}/products` }, { "@type": "ListItem", position: 3, name: product.name, item: productUrl }] };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-12">
       <ProductViewTracker id={product.id} name={product.name} price={price} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productSchema).replace(/</g, "\\u003c"),
+          __html: JSON.stringify([productSchema, breadcrumb]).replace(/</g, "\\u003c"),
         }}
       />
 
@@ -155,7 +165,7 @@ export default async function ProductById({ params }: Props) {
             sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 767px) calc(100vw - 3rem), (max-width: 1151px) calc(50vw - 2.5rem), 33.5rem"
             loading="eager"
             fetchPriority="high"
-            className="h-[300px] w-full rounded-lg object-cover sm:!h-[420px]"
+            className="h-[300px] w-full rounded-lg bg-zinc-950 object-contain sm:!h-[420px]"
           />
 
           <ProductImageViewer
@@ -166,7 +176,7 @@ export default async function ProductById({ params }: Props) {
 
         <div className="flex flex-col">
           <p className="text-sm uppercase tracking-wide text-amber-500">
-            {product.category}
+            {category}
           </p>
 
           <h1 className="mt-2 font-serif text-3xl font-normal leading-tight tracking-tight text-white md:text-4xl">
@@ -174,9 +184,10 @@ export default async function ProductById({ params }: Props) {
           </h1>
 
           <p className="mt-4 text-3xl font-semibold text-amber-500">
-            ₹{price.toLocaleString("en-IN")}
+            {formatINR(price)}
           </p>
 
+          {product.stockQuantity == null && <p className="mt-3 text-sm text-amber-200">Availability to be confirmed on WhatsApp.</p>}
           {product.stockQuantity != null && (
             <div className="mt-4">
               <span
@@ -198,10 +209,18 @@ export default async function ProductById({ params }: Props) {
           )}
 
           <p className="mt-6 leading-relaxed text-gray-300">
-            {product.description}
+            {product.description || product.name}
           </p>
+          <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-lg border border-zinc-800 p-3 text-sm">
+            <dt className="text-zinc-400">Collection</dt><dd>{category}</dd>
+            <dt className="text-zinc-400">Product ID</dt><dd>{product.id}</dd>
+            <dt className="text-zinc-400">Availability</dt><dd>{product.stockQuantity == null ? "Confirm with store" : product.stockQuantity === 0 ? "Out of stock" : "In stock"}</dd>
+          </dl>
+          {(sizeEnquiry || colourEnquiry) && (
+            <p className="mt-4 rounded-lg border border-amber-600/40 p-3 text-sm text-amber-100">{colourEnquiry ? "Please confirm your preferred colour and availability" : "Please confirm your required size/measurements and availability"} with us via WhatsApp before ordering. Specific option stock is not yet listed online.</p>
+          )}
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 [&>div]:mt-0 [&>button]:mt-0">
+          <div className="mt-6 flex flex-col items-start gap-3 [&>div]:mt-0 [&>button]:mt-0">
             <AddToCart
               product={{
                 id: product.id,
@@ -227,7 +246,7 @@ export default async function ProductById({ params }: Props) {
                 name: product.name,
                 price,
               }}
-              whatsappNumber={process.env.NEXT_PUBLIC_CONTACT_WHATSAPP}
+              whatsappNumber={process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "919490731606"}
               instagramHandle={process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE}
             />
           </div>
@@ -241,8 +260,7 @@ export default async function ProductById({ params }: Props) {
             </h2>
 
             <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-              Shipping charges, delivery availability and return
-              eligibility are subject to our store policies.
+              ₹100 shipping below ₹2,000; free shipping from ₹2,000, subject to delivery availability. We confirm stock, delivery estimates and available payment options on WhatsApp before accepting your order. Online payment is not enabled.
             </p>
 
             <nav
@@ -264,6 +282,7 @@ export default async function ProductById({ params }: Props) {
           </section>
         </div>
       </div>
+      {related.length > 0 && <section className="mt-12 border-t border-zinc-800 pt-8" aria-label="Related products"><h2 className="mb-5 font-serif text-2xl text-amber-300">You may also like</h2><div className="uc-product-grid">{related.map((item) => <ProductCard key={item.id} product={item} />)}</div></section>}
     </div>
   );
 }

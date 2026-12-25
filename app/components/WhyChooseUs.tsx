@@ -17,8 +17,8 @@ export default function WhyChooseUs() {
     },
     {
       icon: "👥",
-      title: "Trusted by Thousands",
-      description: "Thousands of satisfied customers across the country",
+      title: "Transparent Shipping",
+      description: "₹100 below ₹2,000; free shipping from ₹2,000, subject to delivery availability.",
     },
     {
       icon: "🎁",
@@ -27,8 +27,8 @@ export default function WhyChooseUs() {
     },
     {
       icon: "💬",
-      title: "24/7 Support",
-      description: "Quick response on WhatsApp and email support",
+      title: "Customer Support",
+      description: "WhatsApp and email support during our published business hours.",
     },
   ];
 

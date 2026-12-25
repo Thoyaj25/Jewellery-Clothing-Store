@@ -7,6 +7,7 @@ import Image from "next/image";
 import { ShoppingCart } from "lucide-react";
 import { toast } from "react-toastify";
 
+import { formatINR } from "@/src/lib/formatINR";
 import type { Product } from "@/src/types/product";
 
 export default function ProductCard({
@@ -20,16 +21,18 @@ export default function ProductCard({
   instagramHandle?: string;
   priorityImage?: boolean;
 }) {
-  const { addItem } = useCart();
+  const { addItem, items, mounted } = useCart();
   const { isWishlisted, toggleWishlist } = useWishlist();
 
   const wishlisted = isWishlisted(product.id);
 
   const stock = product.stockQuantity;
+  const cartCount = items.find((item) => String(item.id) === String(product.id))?.quantity ?? 0;
+  const atLimit = cartCount >= Math.min(stock ?? 99, 99);
 
   const stockLabel =
     stock == null
-      ? null
+      ? "Availability confirmed on WhatsApp"
       : stock === 0
         ? "Out of Stock"
         : stock === 1
@@ -37,7 +40,7 @@ export default function ProductCard({
           : "In Stock";
 
   const stockStyle =
-    stock === 0
+    stock == null ? "bg-zinc-900 text-zinc-300 border-zinc-700" : stock === 0
       ? "bg-red-950 text-red-300 border-red-800/50"
       : stock === 1
         ? "bg-amber-950 text-amber-300 border-amber-700/50"
@@ -46,7 +49,7 @@ export default function ProductCard({
   return (
     <div className="group relative flex flex-col h-full bg-zinc-950/70 rounded-xl border border-amber-600/15 overflow-hidden hover:border-amber-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-amber-600/10">
       {/* Product Image */}
-      <Link href={`/product/${product.id}`} className="block w-full aspect-square overflow-hidden bg-gradient-to-br from-amber-950/20 to-black relative">
+      <Link href={`/product/${product.id}`} className="uc-product-thumbnail block w-full aspect-square overflow-hidden bg-gradient-to-br from-amber-950/20 to-black relative">
        <Image
   src={product.image}
   alt={product.name}
@@ -120,9 +123,9 @@ export default function ProductCard({
 
         <div className="flex items-center justify-between mb-4">
           <span className="text-xl md:text-2xl font-light text-amber-600">
-            ₹{product.price.toLocaleString("en-IN")}
+            {formatINR(product.price)}
           </span>
-          <span className="text-xs text-gray-400 font-light">Premium</span>
+
         </div>
 
         {/* Action Buttons */}
@@ -134,10 +137,10 @@ export default function ProductCard({
                 ? `${product.name} is out of stock`
                 : `Add ${product.name} to cart`
             }
-            title={stock === 0 ? "Out of Stock" : "Add to Cart"}
-            disabled={stock === 0}
+            title={stock === 0 ? "Out of Stock" : atLimit ? "Available quantity already in cart" : "Add to Cart"}
+            disabled={!mounted || atLimit}
             onClick={() => {
-              if (stock === 0) return;
+              if (!mounted || atLimit) return;
               addItem({
                 id: product.id,
                 name: product.name,
@@ -157,7 +160,7 @@ export default function ProductCard({
             ) : (
               <span className="flex items-center justify-center gap-2">
                 <ShoppingCart className="h-5 w-5" aria-hidden="true" />
-                <span>Add to Cart</span>
+                <span>{atLimit ? "Available quantity in cart" : "Add to Cart"}</span>
               </span>
             )}
           </button>

@@ -70,7 +70,7 @@ export default function ContactPage() {
                 </p>
 
                 <a
-                  href="tel:9490731606"
+                  href="tel:+919490731606"
                   className="text-zinc-300 hover:text-amber-500 transition"
                 >
                   +91 94907 31606
@@ -84,10 +84,10 @@ export default function ContactPage() {
                 </p>
 
                 <a
-                  href="mailto:durgapj.badri@gmail.com"
+                  href="mailto:prasadpj509@gmail.com"
                   className="text-zinc-300 hover:text-amber-500 transition break-all"
                 >
-                  durgapj.badri@gmail.com
+                  prasadpj509@gmail.com
                 </a>
               </div>
 

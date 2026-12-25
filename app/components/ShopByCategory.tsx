@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Product } from "@/src/domain/product";
+import { getStorefrontCategory } from "@/src/lib/storefrontCategory";
 
-export default function ShopByCategory() {
+export default function ShopByCategory({ products }: { products: Product[] }) {
   const categories = [
     { name: "Handbags", image: "/products/handbags/designer-clutch.jpeg" },
     { name: "Sarees", image: "/products/sarees/red-saree.jpeg" },
     { name: "Kurtis", image: "/products/kurtis/cotton-kurti3.jpeg" },
-  ];
+  ].filter((category) => products.some((product) => getStorefrontCategory(product) === category.name));
 
   return (
     <section className="scroll-mt-28 py-16 mt-20 border-t border-amber-600/20 bg-gradient-to-b from-amber-950/10 to-black">

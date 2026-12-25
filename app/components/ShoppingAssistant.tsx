@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import ShoppingProductFinder from "./ShoppingProductFinder";
 
@@ -44,13 +45,16 @@ const questions = [
 ];
 
 export default function ShoppingAssistant() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [finderOpen, setFinderOpen] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
 
+  if (pathname.startsWith("/admin") || pathname === "/cart" || pathname === "/checkout" || pathname.startsWith("/product/")) return null;
+
   return (
     <div
-      className={`fixed bottom-5 left-4 sm:bottom-6 sm:left-6 ${
+      className={`uc-assistant fixed bottom-5 left-4 sm:bottom-6 sm:left-6 ${
         open ? "z-[70]" : "z-40"
       }`}
     >
@@ -171,11 +175,12 @@ export default function ShoppingAssistant() {
         aria-label={open ? "Close ULTIMA" : "Chat with ULTIMA"}
         aria-expanded={open}
         title={open ? "Close ULTIMA" : "Chat with ULTIMA"}
-        className="flex h-14 w-14 rotate-45 items-center justify-center rounded-lg border-2 border-amber-200 bg-gradient-to-br from-yellow-200 via-amber-400 to-amber-700 text-black shadow-[0_4px_24px_rgba(217,119,6,0.4)] transition-transform duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-white"
+        className="uc-assistant-trigger flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 border-2 border-amber-200 bg-gradient-to-br from-yellow-200 via-amber-400 to-amber-700 text-black shadow-[0_4px_24px_rgba(217,119,6,0.4)] transition-transform duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-white"
       >
-        <span aria-hidden="true" className="-rotate-45 text-2xl">
+        <span aria-hidden="true" className="text-xl">
           {open ? "✕" : "💎"}
         </span>
+        <span className="text-sm font-semibold">{open ? "Close ULTIMA" : "ULTIMA · Find a product"}</span>
       </button>
     </div>
   );

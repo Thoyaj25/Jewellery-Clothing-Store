@@ -6,7 +6,7 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-amber-600/20 bg-black py-10 mt-20">
+    <footer className="border-t border-amber-600/20 bg-black py-10 mt-8">
       <div className="max-w-7xl mx-auto px-6 text-center">
         <h3 className="text-xl text-white font-light mb-2">
           Ultimate Collections
@@ -16,18 +16,18 @@ export default function Footer() {
           Premium Imitation Jewellery & Fashion Wear
         </p>
 
-        <p className="text-gray-500 text-sm mt-4">
+        <p className="text-gray-300 text-sm mt-4">
           5/200, KPT Street, Venkatagirikota,
           <br />
           Chittoor, Andhra Pradesh - 517424
         </p>
 
-        <p className="text-gray-500 text-sm mt-2">
-          📞 +91 9490731606
+        <p className="text-gray-300 text-sm mt-2">
+          📞 <a href="tel:+919490731606">+91 94907 31606</a>
         </p>
 
-        <p className="text-gray-500 text-sm">
-          ✉️ prasadpj509@gmail.com
+        <p className="text-gray-300 text-sm">
+          ✉️ <a href="mailto:prasadpj509@gmail.com">prasadpj509@gmail.com</a>
         </p>
 
         <nav
@@ -49,7 +49,7 @@ export default function Footer() {
             },
             {
               name: "WhatsApp",
-              href: "https://wa.me/919490731606",
+              href: "https://wa.me/919490731606?text=Hello%20Ultimate%20Collections%2C%20I%20have%20a%20product%20enquiry.",
               color: "bg-[#25D366]",
               Icon: WhatsAppIcon,
             },
@@ -76,6 +76,8 @@ export default function Footer() {
           aria-label="Store policies"
           className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm"
         >
+          <a href="/about" className="text-gray-300 hover:text-amber-400">About</a>
+          <a href="/faq" className="text-gray-300 hover:text-amber-400">FAQ</a>
           <a href="/shipping-policy" className="text-gray-400 hover:text-amber-400">
             Shipping & Delivery
           </a>
@@ -90,7 +92,7 @@ export default function Footer() {
           </a>
         </nav>
 
-        <div className="mt-6 text-gray-600 text-xs">
+        <div className="mt-6 text-gray-300 text-xs">
           © {new Date().getFullYear()} Ultimate Collections.
           All Rights Reserved.
         </div>

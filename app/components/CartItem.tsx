@@ -35,7 +35,7 @@ export default function CartItem({
   const itemTotal = price * quantity;
 
   return (
-    <div className="flex gap-4 pb-6 border-b border-zinc-700">
+    <div className="uc-cart-item grid gap-3 pb-6 border-b border-zinc-700">
       {/* Product Image */}
       <div className="flex-shrink-0">
   <Image
@@ -48,7 +48,7 @@ export default function CartItem({
 </div>
 
       {/* Product Details */}
-      <div className="flex-grow">
+      <div className="min-w-0">
         <h3 className="font-semibold text-lg text-white mb-2">
           {name}
         </h3>
@@ -86,7 +86,7 @@ export default function CartItem({
       </div>
 
       {/* Price & Remove */}
-      <div className="flex flex-col items-end justify-between">
+      <div className="uc-cart-item-total flex items-center justify-between gap-3">
         <div>
           <p className="text-2xl font-bold text-white">
             ₹{itemTotal.toLocaleString("en-IN")}

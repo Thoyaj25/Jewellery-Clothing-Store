@@ -1,3 +1,4 @@
+import StoreStructuredData from "@/app/components/StoreStructuredData";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getProducts } from "@/src/lib/getProducts";
@@ -49,7 +50,7 @@ export async function generateMetadata({
     requested as (typeof COLLECTIONS)[number]
   ) ? requested! : COLLECTIONS[0];
 
-  const seo = COLLECTION_SEO[selected];
+  const seo = requested ? COLLECTION_SEO[selected] : { title: "Imitation & Bridal Jewellery Collections", description: "Explore imitation jewellery, bridal sets, harams, bangles and necklace sets at Ultimate Collections." };
   const canonical =
     selected === COLLECTIONS[0]
       ? "/jewellery"
@@ -126,7 +127,8 @@ export default async function JewelleryPage({
   ) ?? groups[0];
 
   return (
-    <main className="min-h-screen bg-black px-4 py-12 text-white">
+    <section className="min-h-screen bg-black px-4 py-12 text-white">
+      <StoreStructuredData products={selected.products} />
       <div className="mx-auto max-w-6xl">
         <header className="mb-10 text-center">
           <h1 className="font-serif text-3xl text-amber-400 sm:text-4xl">
@@ -184,7 +186,7 @@ export default async function JewelleryPage({
               No products currently available in this collection.
             </p>
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="uc-product-grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {selected.products.map((product, index) => (
                 <ProductCard key={product.id} product={product} priorityImage={index === 0} />
               ))}
@@ -192,6 +194,6 @@ export default async function JewelleryPage({
           )}
         </section>
       </div>
-    </main>
+    </section>
   );
 }

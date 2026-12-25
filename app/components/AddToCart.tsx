@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ShoppingCart } from "lucide-react";
 import { toast } from "react-toastify";
 import { useCart } from "../context/CartProvider";
@@ -13,40 +14,32 @@ type Product = {
 };
 
 export default function AddToCart({ product }: { product: Product }) {
-  const { addItem } = useCart();
+  const { addItem, items, mounted } = useCart();
+  const [requested, setRequested] = useState(1);
+  const inCart = items.find((item) => String(item.id) === String(product.id))?.quantity ?? 0;
+  const remaining = Math.max(0, Math.min(product.stockQuantity ?? 99, 99) - inCart);
+  const qty = Math.min(requested, remaining);
+  const disabled = !mounted || remaining === 0;
 
-  const outOfStock = product.stockQuantity === 0;
-
-  const handleAddToCart = () => {
-    if (outOfStock) return;
-
-    addItem({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      image: product.image,
-    });
-
-    toast.success(`${product.name} added to cart!`, {
-      containerId: "store",
-      toastId: `cart-${product.id}`,
-    });
-  };
+  function handleAddToCart() {
+    if (disabled || qty < 1) return;
+    addItem({ id: product.id, name: product.name, price: product.price, image: product.image }, qty);
+    setRequested(1);
+    toast.success(`${product.name} added to cart!`, { containerId: "store", toastId: `cart-${product.id}` });
+  }
 
   return (
-    <button
-      type="button"
-      onClick={handleAddToCart}
-      disabled={outOfStock}
-      aria-label={outOfStock ? `${product.name} is out of stock` : `Add ${product.name} to cart`}
-      title={outOfStock ? "Out of Stock" : "Add to Cart"}
-      className="mt-4 flex h-12 min-w-12 px-2 items-center justify-center disabled:cursor-not-allowed disabled:opacity-50 rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 text-black shadow-md transition-colors hover:from-amber-500 hover:to-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
-    >
-      {outOfStock ? (
-        <span className="text-xs font-semibold">Out of Stock</span>
-      ) : (
-        <ShoppingCart className="h-6 w-6" aria-hidden="true" />
-      )}
-    </button>
+    <div className="w-full space-y-3">
+      <div className="flex items-center gap-3">
+        <span className="text-sm text-zinc-300">Quantity</span>
+        <button type="button" aria-label="Decrease product quantity" disabled={disabled || qty <= 1} onClick={() => setRequested(Math.max(1, qty - 1))} className="h-11 w-11 rounded-lg border border-zinc-700 disabled:opacity-40">−</button>
+        <output aria-label="Selected quantity" className="min-w-8 text-center">{qty}</output>
+        <button type="button" aria-label="Increase product quantity" disabled={disabled || qty >= remaining} onClick={() => setRequested(qty + 1)} className="h-11 w-11 rounded-lg border border-zinc-700 disabled:opacity-40">+</button>
+      </div>
+      <button type="button" onClick={handleAddToCart} disabled={disabled} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 px-4 py-3 font-semibold text-black shadow-md disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-amber-400">
+        <ShoppingCart className="h-5 w-5" aria-hidden="true" />
+        {!mounted ? "Loading cart…" : product.stockQuantity === 0 ? "Out of Stock" : remaining === 0 ? "Available quantity already in cart" : "Add to Cart"}
+      </button>
+    </div>
   );
 }

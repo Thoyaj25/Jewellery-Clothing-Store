@@ -1,7 +1,6 @@
 import Script from "next/script";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./tailwind.css";
 import "./globals.css";
 
 import Header from "./components/Header";
@@ -56,7 +55,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Premium Jewellery & Handbags | Ultimate Collections",
+    title: "Premium Jewellery, Handbags & Indian Fashion | Ultimate Collections",
     description:
       "Shop elegant jewellery, designer handbags, sarees and kurtis at Ultimate Collections. Discover fashion for every occasion.",
     url: "https://ultimate-collections-store.vercel.app",
@@ -66,20 +65,20 @@ export const metadata: Metadata = {
 
     images: [
       {
-        url: "/og-image.jpeg",
+        url: "/og-storefront.jpg",
         width: 1200,
         height: 630,
-        alt: "Premium Jewellery & Handbags | Ultimate Collections",
+        alt: "Premium Jewellery, Handbags & Indian Fashion | Ultimate Collections",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Ultimate Collections",
+    title: "Premium Jewellery, Handbags & Indian Fashion | Ultimate Collections",
     description:
       "Shop elegant jewellery, designer handbags, sarees and kurtis at Ultimate Collections. Discover fashion for every occasion.",
-    images: ["/og-image.jpeg"],
+    images: ["/og-storefront.jpg"],
   },
 
   robots: {
@@ -102,9 +101,9 @@ export default function RootLayout({
         <CartProvider>
           <WishlistProvider>
             <Header />
+            <ShoppingAssistant />
             <main className="flex-1">{children}</main>
             <Footer />
-            <ShoppingAssistant />
             <StorefrontFloatingSocials />
             <StoreToastContainer />
             <WhatsAppTracker />

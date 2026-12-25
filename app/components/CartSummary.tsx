@@ -17,14 +17,14 @@ export default function CartSummary({
   const total = subtotal + shippingCost;
 
   return (
-    <div className="sticky top-6 rounded-2xl border border-zinc-700 bg-zinc-800 p-6">
+    <div className="lg:sticky lg:top-24 rounded-2xl border border-zinc-700 bg-zinc-800 p-6">
       <h2 className="mb-6 text-xl font-bold text-white">
         Order Summary
       </h2>
 
       <div className="mb-6 space-y-4 border-b border-zinc-700 pb-6">
         <div className="flex justify-between text-zinc-300">
-          <span>Subtotal ({itemCount} items)</span>
+          <span>Subtotal ({itemCount} {itemCount === 1 ? "item" : "items"})</span>
           <span>₹{subtotal.toLocaleString("en-IN")}</span>
         </div>
 
@@ -57,7 +57,7 @@ export default function CartSummary({
       <div className="space-y-3">
         <Link
           href="/checkout"
-          className="block w-full rounded-lg bg-green-600 px-4 py-3 text-center font-semibold text-white transition-colors hover:bg-green-700"
+          className="block w-full rounded-lg bg-amber-500 px-4 py-3 text-center font-semibold text-black transition-colors hover:bg-amber-400"
         >
           Proceed to Checkout
         </Link>
@@ -72,6 +72,7 @@ export default function CartSummary({
 
       <div className="mt-6 space-y-2 border-t border-zinc-700 pt-6 text-center text-xs text-zinc-400">
         <p>Payment and delivery details confirmed on WhatsApp</p>
+        <a href="https://wa.me/919490731606?text=Hello%20Ultimate%20Collections%2C%20I%20have%20a%20question%20about%20my%20cart." target="_blank" rel="noopener noreferrer" className="block text-emerald-300 underline">Ask about your cart on WhatsApp</a>
         <Link href="/returns-refunds" className="underline underline-offset-2">
           See returns and exchanges policy
         </Link>

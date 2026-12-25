@@ -21,6 +21,12 @@ export function getStorefrontCategory(
 
   const category = product.category.trim();
 
+  // Product 30 is a saree misfiled in the legacy Kurtis category.
+  // Use the exact reviewed title; never infer clothing from jewellery styling text.
+  if (product.id === 30 && /^Mal Mal Cotton saree with stitched blouse$/i.test(product.name.trim()) && category === "Kurtis") {
+    return "Sarees";
+  }
+
   // Explicitly standardized categories, including new uploads.
   if (
     PRODUCT_CATEGORIES.some((item) => item === category)

@@ -34,6 +34,16 @@ const updatedCopy: Partial<Record<number, { name: string; original: string; desc
     original: "Beautiful baby lehanga.",
     description: "A baby lehenga with a flared skirt and a colourful illustrated border. A festive outfit for family celebrations and special occasions.",
   },
+  28: {
+    name: "Mayuri Salwar Suit Set",
+    original: "Premium cotton kurti.",
+    description: "Mayuri salwar suit set for Indian fashion styling. Please confirm fabric, included pieces, measurements and available sizes with Ultimate Collections before ordering.",
+  },
+  34: {
+    name: "Antique Matte Finish Temple Bridal Grand Jewelry Set",
+    original: "A complete grand temple jewelry bridal combo set in premium matte finish",
+    description: "Antique matte-finish temple-style bridal jewellery set for traditional wedding styling. Confirm the included pieces and measurements with Ultimate Collections before ordering.",
+  },
   23: {
     name: "Modern CZ Fan Motif Open Cuff Bangle",
     original: "Statement Kada/Bangle, Open Cuff, CZ Accent Bangle, Modern Western/Indo-Western",
