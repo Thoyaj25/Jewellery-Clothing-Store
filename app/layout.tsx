@@ -6,9 +6,8 @@ import "./globals.css";
 import Header from "./components/Header";
 import WhatsAppTracker from "./components/WhatsAppTracker";
 import Footer from "./components/Footer";
-import ShoppingAssistant from "./components/ShoppingAssistant";
+import StorefrontDock from "./components/StorefrontDock";
 import StoreToastContainer from "./components/StoreToastContainer";
-import StorefrontFloatingSocials from "./components/StorefrontFloatingSocials";
 import { CartProvider } from "./context/CartProvider";
 import { WishlistProvider } from "./context/WishlistProvider";
 
@@ -101,10 +100,9 @@ export default function RootLayout({
         <CartProvider>
           <WishlistProvider>
             <Header />
-            <ShoppingAssistant />
             <main className="flex-1">{children}</main>
             <Footer />
-            <StorefrontFloatingSocials />
+            <StorefrontDock />
             <StoreToastContainer />
             <WhatsAppTracker />
           </WishlistProvider>

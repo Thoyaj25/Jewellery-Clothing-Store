@@ -61,7 +61,7 @@ export default function ShoppingAssistant() {
       {open && (
         <section
           aria-label="ULTIMA Shopping Assistant"
-          className="mb-3 flex max-h-[min(55dvh,420px)] sm:max-h-[min(70dvh,520px)] w-[min(340px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-amber-500/40 bg-zinc-950 text-white shadow-2xl"
+          className="uc-assistant-panel mb-3 flex max-h-[min(55dvh,420px)] sm:max-h-[min(70dvh,520px)] w-[min(340px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-amber-500/40 bg-zinc-950 text-white shadow-2xl"
         >
           <div className="flex items-center justify-between border-b border-amber-500/30 bg-gradient-to-r from-zinc-950 via-amber-950/40 to-zinc-950 px-3 py-3 sm:px-4 sm:py-4">
             <div className="flex items-center gap-3">
@@ -81,7 +81,7 @@ export default function ShoppingAssistant() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close ULTIMA"
-              className="rounded-lg border border-amber-500/30 px-2 py-1 text-lg text-amber-200 hover:bg-amber-500/10 focus-visible:outline-2 focus-visible:outline-amber-300"
+              className="min-h-11 min-w-11 rounded-lg border border-amber-500/30 px-2 py-1 text-lg text-amber-200 hover:bg-amber-500/10 focus-visible:outline-2 focus-visible:outline-amber-300"
             >
               ×
             </button>
@@ -180,7 +180,7 @@ export default function ShoppingAssistant() {
         <span aria-hidden="true" className="text-xl">
           {open ? "✕" : "💎"}
         </span>
-        <span className="text-sm font-semibold">{open ? "Close ULTIMA" : "ULTIMA · Find a product"}</span>
+        <span className="text-sm font-semibold"><span className="uc-assistant-desktop-label">{open ? "Close " : ""}</span>ULTIMA<span className="uc-assistant-desktop-label">{open ? "" : " · Find a product"}</span></span>
       </button>
     </div>
   );
