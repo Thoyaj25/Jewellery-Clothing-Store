@@ -18,7 +18,7 @@ export default function WhyChooseUs() {
     {
       icon: "👥",
       title: "Transparent Shipping",
-      description: "₹100 below ₹2,000; free shipping from ₹2,000, subject to delivery availability.",
+      description: "Estimated shipping charges are shown in your cart and checkout.",
     },
     {
       icon: "🎁",

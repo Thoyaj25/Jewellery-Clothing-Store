@@ -32,8 +32,6 @@ export default function Hero() {
           Discover our premium collection of handcrafted jewellery and exquisite clothing for every occasion
         </p>
 
-        <p className="text-sm text-amber-200">₹100 shipping below ₹2,000 · Free shipping from ₹2,000, subject to delivery availability</p>
-
         <div className="flex flex-wrap items-center justify-center gap-5">
           <Link
             href="#collections"

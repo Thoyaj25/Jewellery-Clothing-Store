@@ -71,9 +71,37 @@ body {
 @media (min-width: 1024px) { .uc-product-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 @media (min-width: 1280px) { .uc-product-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
 @media (min-width: 768px) { .uc-cart-item { grid-template-columns: 96px minmax(0,1fr) auto; } .uc-cart-item-total { grid-column: auto; flex-direction: column; align-items: flex-end; } }
+.uc-storefront-dock { display: contents; }
+.uc-mobile-floating-socials { display: none; }
 @media (max-width: 767px) {
-  .uc-assistant { position: static; padding: .5rem .75rem; display: flex; flex-direction: column; align-items: flex-end; border-bottom: 1px solid #78350f; }
-  .uc-assistant-trigger { min-height: 44px; }
-  .uc-desktop-floating-socials { display: none; }
   .uc-header-logo { width: 100px; max-height: 56px; object-fit: contain; }
+  .uc-storefront-dock {
+    --uc-dock-height: calc(61px + env(safe-area-inset-bottom, 0px));
+    position: relative; z-index: 45; display: flex; flex: 0 0 auto;
+    align-items: center; justify-content: space-between; gap: 8px;
+    min-height: var(--uc-dock-height); padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background: #100b07; border-top: 1px solid #78350f;
+  }
+  .uc-assistant { position: static; padding: 0; flex: 0 0 auto; }
+  .uc-assistant-trigger { min-height: 44px; padding: 0 10px; }
+  .uc-assistant-desktop-label { display: none; }
+  .uc-assistant-panel { position: absolute; bottom: 100%; left: 8px; width: min(340px, calc(100vw - 16px)); max-height: min(55dvh, 420px); margin: 0 0 8px; z-index: 70; }
+  .uc-mobile-floating-socials { display: flex; gap: 8px; align-items: center; }
+  .uc-mobile-social { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 9999px; flex: 0 0 auto; }
+  .uc-mobile-social:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+  .uc-desktop-floating-socials { display: none; }
+  /* Reserve the entire dock strip for touch controls on catalogue routes only.
+     The document's content scrolls above the strip; checkout retains normal scrolling. */
+  @supports selector(body:has(.uc-storefront-dock)) and (height: 100dvh) {
+    html:has(.uc-storefront-dock[data-browse="true"]) { overflow: hidden; }
+    body:has(.uc-storefront-dock[data-browse="true"]) {
+      height: calc(100dvh - 61px - env(safe-area-inset-bottom, 0px));
+      min-height: 0; overflow-y: auto; overflow-x: hidden;
+    }
+    body:has(.uc-storefront-dock[data-browse="true"]) > header,
+    body:has(.uc-storefront-dock[data-browse="true"]) > footer { flex-shrink: 0; }
+    body:has(.uc-storefront-dock[data-browse="true"]) > main { flex: 1 0 auto; }
+    .uc-storefront-dock[data-browse="true"] { position: fixed; inset: auto 0 0; height: var(--uc-dock-height); }
+    body:has(.uc-storefront-dock[data-browse="true"]) .Toastify__toast-container--bottom-center { bottom: calc(61px + env(safe-area-inset-bottom, 0px)); }
+  }
 }

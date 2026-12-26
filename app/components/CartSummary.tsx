@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_SHIPPING_THRESHOLD } from "@/src/lib/shipping";
 import Link from "next/link";
 
 interface CartSummaryProps {
@@ -42,17 +41,6 @@ export default function CartSummary({
           ₹{total.toLocaleString("en-IN")}
         </span>
       </div>
-
-      {subtotal < FREE_SHIPPING_THRESHOLD && (
-        <div className="mb-6 rounded-lg border border-blue-700 bg-blue-900/30 p-3">
-          <p className="text-sm text-blue-300">
-            Free shipping on orders of ₹2,000 or more, subject to delivery availability.
-          </p>
-          <p className="mt-1 text-xs text-blue-400">
-            Add ₹{(FREE_SHIPPING_THRESHOLD - subtotal).toLocaleString("en-IN")} more to reach the free-shipping threshold.
-          </p>
-        </div>
-      )}
 
       <div className="space-y-3">
         <Link
