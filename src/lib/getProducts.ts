@@ -1,4 +1,5 @@
 import type { Product } from "@/src/types/product";
+import { withBundledProductImage } from "@/src/lib/legacyBlobAssets";
 import { getVisibleProducts as getVisibleProductsFromService } from "@/src/services/productService";
 
 // Keep this legacy listing copy accurate on the storefront and in the feed.
@@ -80,5 +81,5 @@ export function isGeneratedProductCopy(product: Product): boolean {
 
 export async function getProducts(): Promise<Product[]> {
   const products = await getVisibleProductsFromService();
-  return products.map((product) => applyProductCopy(correctLegacyShippingCopy(product)));
+  return products.map((product) => withBundledProductImage(applyProductCopy(correctLegacyShippingCopy(product))));
 }

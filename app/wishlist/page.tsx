@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { resolveLegacyBlobImage } from "@/src/lib/legacyBlobAssets";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import Link from "next/link";
@@ -152,7 +153,7 @@ export default function WishlistPage() {
               >
                 {item.image ? (
                   <Image
-                    src={item.image}
+                    src={resolveLegacyBlobImage(item.id, item.image)}
                     alt={item.name}
                     width={500}
                     height={500}

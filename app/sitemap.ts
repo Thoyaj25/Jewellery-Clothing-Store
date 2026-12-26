@@ -1,10 +1,11 @@
+import { STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import type { MetadataRoute } from "next";
 import { getProducts } from "@/src/lib/getProducts";
 import { JEWELLERY_COLLECTIONS } from "@/src/lib/jewelleryCollections";
 
 export const dynamic = "force-dynamic";
 
-const BASE_URL = "https://ultimate-collections-store.vercel.app";
+const BASE_URL = STORE_ORIGIN;
 
 const PUBLIC_PAGES = [
   "",

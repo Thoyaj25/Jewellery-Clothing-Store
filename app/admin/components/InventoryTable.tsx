@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { resolveLegacyBlobImage } from "@/src/lib/legacyBlobAssets";
 import type { Product } from "@/src/types/product";
 import { useState, useMemo } from "react";
 // 🧱 STEP 17.4 — Fix the import using the correct alias path
@@ -177,7 +178,7 @@ export default function InventoryTable({
                 </td>
                 <td className="p-3"><div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded overflow-hidden bg-zinc-800">
-                    <Image src={product.image} alt={product.name} width={40} height={40} />
+                    <Image src={resolveLegacyBlobImage(product.id, product.image)} alt={product.name} width={40} height={40} />
                   </div>
                   <div>
                     <div className="font-medium text-white">{product.name}</div>

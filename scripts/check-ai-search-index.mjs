@@ -1,9 +1,9 @@
+import { resolveMaintenanceOrigin } from "./store-origin.mjs";
 import fs from "node:fs/promises";
 
 const INDEX_PATH = "public/ai-search/search-index.json";
-const CATALOGUE_URL =
-  "https://ultimate-collections-store.vercel.app/api/products";
-const ORIGIN = "https://ultimate-collections-store.vercel.app";
+const ORIGIN = resolveMaintenanceOrigin();
+const CATALOGUE_URL = `${ORIGIN}/api/products`;
 
 const index = JSON.parse(await fs.readFile(INDEX_PATH, "utf8"));
 

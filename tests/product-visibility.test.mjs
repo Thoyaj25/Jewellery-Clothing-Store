@@ -48,6 +48,7 @@ function setup(session = null) {
     "@/src/lib/requireAdmin": auth,
     "@/src/lib/logger": { logError: () => {} },
     "@/src/lib/validateStockQuantity": {},
+    "@/src/lib/legacyBlobAssets": load("src/lib/legacyBlobAssets.ts"),
   };
   return {
     listing: load("app/api/products/route.ts", dependencies).GET,

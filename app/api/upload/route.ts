@@ -1,3 +1,4 @@
+import { isNetlifyUploadDeployment } from "@/src/lib/uploadLimits";
 import { put } from "@vercel/blob";
 import { NextRequest, NextResponse } from "next/server";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -9,6 +10,12 @@ export async function POST(request: NextRequest) {
 
   if (!auth.ok) {
     return auth.response;
+  }
+
+  // This legacy endpoint can otherwise report success from ephemeral storage.
+  // Netlify admin uploads must use the authenticated Cloudinary route.
+  if (isNetlifyUploadDeployment()) {
+    return NextResponse.json({ error: "This upload endpoint is unavailable on Netlify. Use the admin product image upload." }, { status: 503 });
   }
 
   try {

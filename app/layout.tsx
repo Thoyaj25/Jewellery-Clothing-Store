@@ -1,3 +1,4 @@
+import { STORE_INDEXABLE, STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import Script from "next/script";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -41,9 +42,7 @@ export const metadata: Metadata = {
     "Ultimate Collections",
   ],
 
-  metadataBase: new URL(
-    "https://ultimate-collections-store.vercel.app"
-  ),
+  metadataBase: new URL(STORE_ORIGIN),
 
   alternates: {
     canonical: "/",
@@ -57,7 +56,7 @@ export const metadata: Metadata = {
     title: "Premium Jewellery, Handbags & Indian Fashion | Ultimate Collections",
     description:
       "Shop elegant jewellery, designer handbags, sarees and kurtis at Ultimate Collections. Discover fashion for every occasion.",
-    url: "https://ultimate-collections-store.vercel.app",
+    url: STORE_ORIGIN,
     siteName: "Ultimate Collections",
     locale: "en_IN",
     type: "website",
@@ -81,8 +80,8 @@ export const metadata: Metadata = {
   },
 
   robots: {
-    index: true,
-    follow: true,
+    index: STORE_INDEXABLE,
+    follow: STORE_INDEXABLE,
   },
 };
 

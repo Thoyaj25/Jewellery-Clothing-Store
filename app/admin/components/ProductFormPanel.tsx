@@ -1,6 +1,9 @@
 "use client";
 
+import { clientImageUploadLimit } from "@/src/lib/uploadLimits";
+
 import Image from "next/image";
+import { resolveLegacyBlobImage } from "@/src/lib/legacyBlobAssets";
 import { useState, type FormEvent, type ChangeEvent } from "react";
 import type { Product } from "@/src/types/product";
 import { PRODUCT_CATEGORIES } from "@/src/lib/productCategories";
@@ -73,8 +76,9 @@ export default function ProductFormPanel({
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      setErrors(["Image must be 5 MB or smaller."]);
+    const uploadLimit = clientImageUploadLimit();
+    if (file.size > uploadLimit.maxBytes) {
+      setErrors([uploadLimit.message]);
       e.target.value = "";
       return;
     }
@@ -270,7 +274,7 @@ export default function ProductFormPanel({
           {preview && (
             <div className="mt-2">
               <Image
-                src={preview}
+                src={editing ? resolveLegacyBlobImage(editing.id, preview) : preview}
                 alt="Product preview"
                 width={160}
                 height={160}
