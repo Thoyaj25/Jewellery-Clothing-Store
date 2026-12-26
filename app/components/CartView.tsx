@@ -81,9 +81,9 @@ export default function CartView() {
         <div className="text-center">
           <div className="text-6xl mb-4">🛒</div>
 
-          <h2 className="text-2xl font-bold text-white mb-2">
+          <h1 className="text-2xl font-bold text-white mb-2">
             Your cart is empty
-          </h2>
+          </h1>
 
           <p className="text-zinc-400 mb-6">
             Explore our collection and add some items!
@@ -91,7 +91,7 @@ export default function CartView() {
 
           <Link
             href="/products"
-            className="inline-block rounded-lg bg-green-600 px-8 py-3 font-semibold text-white transition-colors hover:bg-green-700"
+            className="inline-block rounded-lg bg-amber-500 px-8 py-3 font-semibold text-black transition-colors hover:bg-amber-400"
           >
             Start Shopping
           </Link>
@@ -117,7 +117,7 @@ export default function CartView() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Cart Items */}
         <div className="lg:col-span-2">
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-3 sm:p-6">
             <div className="space-y-6">
               {items.map((item) => (
                 <CartItem
@@ -143,7 +143,7 @@ export default function CartView() {
 
               <Link
                 href="/products"
-                className="font-medium text-green-500 transition-colors hover:text-green-400"
+                className="font-medium text-amber-400 transition-colors hover:text-amber-300"
               >
                 Continue Shopping
               </Link>

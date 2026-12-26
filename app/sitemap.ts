@@ -11,6 +11,8 @@ const PUBLIC_PAGES = [
   "/jewellery",
   "/products",
   "/contact",
+  "/about",
+  "/faq",
   "/reviews",
   "/privacy-policy",
   "/returns-refunds",

@@ -6,7 +6,7 @@ const STORE_URL = "https://ultimate-collections-store.vercel.app";
 
 export default function WebsiteQRCode() {
   return (
-    <section className="border-t border-amber-600/20 pt-12 md:pt-20 mt-12 md:mt-20">
+    <section className="border-t border-amber-600/20 pt-6 mt-8">
       <div className="mx-auto max-w-md text-center">
         <h2 className="text-2xl sm:text-3xl font-light text-white mb-3">
           Scan to Visit Ultimate Collections
@@ -19,7 +19,7 @@ export default function WebsiteQRCode() {
         <div className="inline-flex rounded-2xl bg-white p-4 shadow-lg">
           <QRCodeSVG
             value={STORE_URL}
-            size={220}
+            size={112}
             level="H"
             includeMargin
           />

@@ -26,20 +26,21 @@ export default function OrderButtons({
       item_id: String(product.id),
       page_path: window.location.pathname,
     });
-    window.open(url, "_blank");
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <div className="mt-4 flex items-center gap-4">
+    <div className="w-full flex flex-wrap items-center gap-3">
       {whatsappNumber && (
         <button
           type="button"
           onClick={openWhatsApp}
           aria-label="Order via WhatsApp"
           title="Order via WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-md transition-transform hover:scale-110"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#166534] px-3 py-2 font-semibold text-white hover:bg-[#15803d]"
         >
-          <WhatsAppIcon className="h-7 w-7" />
+          <WhatsAppIcon className="h-6 w-6" />
+          Order via WhatsApp
         </button>
       )}
 
@@ -50,7 +51,7 @@ export default function OrderButtons({
           rel="noreferrer"
           aria-label="Message on Instagram"
           title="Message on Instagram"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-tr from-purple-600 via-pink-500 to-orange-400 text-white shadow-md transition-transform hover:scale-110"
+          className="flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-700 text-zinc-200 hover:border-amber-400"
         >
           <InstagramIcon className="h-7 w-7" />
         </a>
@@ -62,7 +63,7 @@ export default function OrderButtons({
         rel="noopener noreferrer"
         aria-label="Visit Ultimate Collections on Facebook"
         title="Facebook"
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-md transition-transform hover:scale-110"
+        className="flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-700 text-zinc-200 hover:border-amber-400"
       >
         <FacebookIcon className="h-7 w-7" />
       </a>

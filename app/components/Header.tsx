@@ -1,5 +1,6 @@
 "use client";
 
+import { ShoppingBag, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -11,13 +12,15 @@ export default function Header() {
   const { totalCount, mounted } = useCart();
   const { totalCount: wishlistCount, mounted: wishlistMounted } = useWishlist();
   const router = useRouter();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Prevent hydration mismatch
 
   return (
     <header className="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-amber-600/20">
-      <div className="max-w-7xl mx-auto px-6 py-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2">
         <div className="flex items-center justify-between">
           {/* Royal Ultimate Collections generated logo */}
           <Link
@@ -31,8 +34,8 @@ export default function Header() {
               width={1672}
               height={941}
               priority
-              sizes="(max-width: 640px) 176px, 260px"
-              className="block h-auto w-[176px] max-w-[42vw] object-contain sm:w-[220px] md:w-[260px]"
+              sizes="(max-width: 767px) 110px, 180px"
+              className="uc-header-logo block h-auto w-[110px] max-w-[30vw] object-contain md:w-[180px]"
             />
           </Link>
 
@@ -75,7 +78,8 @@ export default function Header() {
           </nav>
 
           {/* Right Icons */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 sm:gap-3">
+            <button type="button" aria-label="Search products" aria-expanded={searchOpen} onClick={() => { setSearchOpen(!searchOpen); setMobileMenuOpen(false); }} className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-amber-600/10"><Search size={21} aria-hidden="true" /></button>
             {/* Wishlist */}
             <button
               type="button"
@@ -95,9 +99,10 @@ export default function Header() {
             {/* Cart */}
             <Link
               href="/cart"
+              aria-label="Open cart"
               className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-amber-600/10 transition relative"
             >
-              <span className="text-xl">🛍️</span>
+              <ShoppingBag size={22} aria-hidden="true" />
 
               {mounted && totalCount > 0 && (
                 <span className="absolute top-0 right-0 bg-amber-600 text-black text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
@@ -112,7 +117,7 @@ export default function Header() {
               aria-label="Toggle mobile navigation"
               aria-expanded={mobileMenuOpen}
               aria-controls={mobileMenuOpen ? "mobile-store-navigation" : undefined}
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              onClick={() => { setMobileMenuOpen(!mobileMenuOpen); setSearchOpen(false); }}
               className="uc-mobile-toggle flex w-10 h-10 items-center justify-center rounded-full hover:bg-amber-600/10 transition"
             >
               <span aria-hidden="true" className="text-xl">☰</span>
@@ -120,6 +125,12 @@ export default function Header() {
           </div>
         </div>
 
+        {searchOpen && (
+          <form action="/products" method="get" className="mt-2 flex gap-2" onSubmit={(event) => { event.preventDefault(); router.push(`/products?q=${encodeURIComponent(query.trim())}`); setSearchOpen(false); }}>
+            <input name="q" value={query} onChange={(event) => setQuery(event.target.value)} maxLength={120} aria-label="Search the catalogue" placeholder="Search jewellery or fashion" className="min-w-0 flex-1 rounded-lg border border-amber-600/40 bg-zinc-950 px-3 py-2 text-white" />
+            <button type="submit" className="rounded-lg bg-amber-500 px-4 py-2 font-semibold text-black">Search</button>
+          </form>
+        )}
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
           <nav
@@ -214,6 +225,11 @@ export default function Header() {
 
           .uc-mobile-toggle {
             display: flex;
+          }
+          .uc-mobile-nav :global(a) {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
           }
         }
       `}</style>

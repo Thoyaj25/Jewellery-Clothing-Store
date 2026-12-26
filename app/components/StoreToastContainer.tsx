@@ -7,16 +7,16 @@ export default function StoreToastContainer() {
   return (
     <ToastContainer
       containerId="store"
-      position="top-right"
-      autoClose={3000}
+      position="bottom-center"
+      autoClose={2200}
       hideProgressBar
       newestOnTop
-      closeOnClick
+      closeButton={false}
       pauseOnHover
       draggable={false}
       theme="dark"
       limit={3}
-      style={{ zIndex: 10000 }}
+      style={{ zIndex: 10000, pointerEvents: "none" }}
     />
   );
 }

@@ -1,3 +1,4 @@
+import StoreStructuredData from "@/app/components/StoreStructuredData";
 import type { Metadata } from "next";
 import ProductGrid from "@/app/components/ProductGrid";
 import { getProducts } from "@/src/lib/getProducts";
@@ -44,12 +45,13 @@ function prioritizeProductOrder(products: Awaited<ReturnType<typeof getProducts>
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string | string[] }>;
+  searchParams: Promise<{ category?: string | string[]; q?: string | string[] }>;
 }) {
   const params = await searchParams;
   const initialCategory =
     typeof params.category === "string" ? params.category : undefined;
 
+  const initialSearch = typeof params.q === "string" ? params.q.slice(0, 120) : "";
   const products = await getProducts();
 
   const mapped = prioritizeProductOrder(products).map((p) => ({
@@ -58,12 +60,13 @@ export default async function ProductsPage({
   }));
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-12">
+    <section className="max-w-6xl mx-auto px-4 pt-8 pb-4">
+      {!initialSearch && !initialCategory && <StoreStructuredData products={mapped} />}
       <h1 className="text-3xl font-light text-white mb-6">
         Products
       </h1>
 
-      <ProductGrid key={initialCategory ?? "All"} products={mapped} initialCategory={initialCategory} />
-    </main>
+      <ProductGrid key={`${initialCategory ?? "All"}:${initialSearch}`} products={mapped} initialCategory={initialCategory} initialSearch={initialSearch} />
+    </section>
   );
 }

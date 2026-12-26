@@ -34,11 +34,13 @@ export type Product = {
 export default function ProductGrid({
   products,
   initialCategory,
+  initialSearch = "",
 }: {
   products: Product[];
   initialCategory?: string;
+  initialSearch?: string;
 }) {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch);
   const [visualMatches, setVisualMatches] = useState<VisualSearchMatch[] | null>(null);
   const [listening, setListening] = useState(false);
   const [voiceMessage, setVoiceMessage] = useState("");
@@ -163,10 +165,12 @@ export default function ProductGrid({
 
 
 
-  const categories = [
-    "All",
-    ...PRODUCT_CATEGORIES,
-  ];
+  const categoryCounts = new Map<string, number>();
+  for (const product of products) {
+    const name = getStorefrontCategory(product);
+    categoryCounts.set(name, (categoryCounts.get(name) ?? 0) + 1);
+  }
+  const categories = ["All", ...PRODUCT_CATEGORIES.filter((name) => categoryCounts.has(name))];
 
 
   const filteredProducts = products.filter((product) => {
@@ -221,7 +225,7 @@ export default function ProductGrid({
     <>
 
       {/* Category Filter */}
-      <div className="mb-6 flex flex-col gap-2 sm:max-w-md">
+      <div className="mb-3 flex flex-col gap-2 sm:max-w-md">
         <label
           htmlFor="collection-category"
           className="text-sm font-medium text-amber-400"
@@ -252,7 +256,7 @@ export default function ProductGrid({
           )}
           {categories.map((cat) => (
             <option key={cat} value={cat}>
-              {cat === "All" ? "All Collections" : cat}
+              {cat === "All" ? `All Collections (${products.length})` : `${cat} (${categoryCounts.get(cat)})`}
             </option>
           ))}
         </select>
@@ -260,7 +264,7 @@ export default function ProductGrid({
 
 
       {/* AI visual search */}
-      <div ref={imageSearchRef} className="mb-6 min-h-px">
+      <div ref={imageSearchRef} className="mb-3 min-h-px">
         {shouldLoadImageSearch && (
           <Suspense fallback={null}>
             <ImageSearchUpload
@@ -280,7 +284,7 @@ export default function ProductGrid({
       </div>
 
       {/* Search and voice recognition */}
-      <div className="mb-12">
+      <div className="mb-4">
         <div className="flex items-center gap-2">
           <input
             type="search"
@@ -321,7 +325,7 @@ export default function ProductGrid({
 
 
         {/* Sorting */}
-        <div className="mb-10 flex justify-end">
+        <div className="mb-4 flex justify-end">
           <label className="flex items-center gap-3 text-sm text-gray-400">
             <span>Sort by</span>
             <select
@@ -398,7 +402,7 @@ export default function ProductGrid({
         (
 
           <div className="
-            grid
+            uc-product-grid grid
             grid-cols-1
             sm:grid-cols-2
             lg:grid-cols-3

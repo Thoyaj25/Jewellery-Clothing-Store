@@ -118,7 +118,7 @@ export default function CheckoutPage() {
 
           <Link
             href="/products"
-            className="rounded-lg bg-green-600 px-8 py-3 font-semibold text-white transition-colors hover:bg-green-700"
+            className="rounded-lg bg-amber-500 px-8 py-3 font-semibold text-black transition-colors hover:bg-amber-400"
           >
             Continue Shopping
           </Link>
@@ -515,9 +515,7 @@ export default function CheckoutPage() {
               </h2>
 
               <p className="text-sm leading-relaxed text-zinc-300">
-                Online payment is not enabled yet. After you place the order
-                through WhatsApp, payment and delivery details will be
-                confirmed separately.
+                Online payment is not enabled. We will confirm available payment options and delivery estimates for your PIN code through WhatsApp. Do not pay until your order is confirmed.
               </p>
             </section>
           </div>
