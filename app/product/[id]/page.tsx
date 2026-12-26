@@ -260,7 +260,7 @@ export default async function ProductById({ params }: Props) {
             </h2>
 
             <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-              ₹100 shipping below ₹2,000; free shipping from ₹2,000, subject to delivery availability. We confirm stock, delivery estimates and available payment options on WhatsApp before accepting your order. Online payment is not enabled.
+              We confirm stock, delivery estimates and available payment options on WhatsApp before accepting your order. Online payment is not enabled.
             </p>
 
             <nav

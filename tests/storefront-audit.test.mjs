@@ -34,3 +34,15 @@ test("corrected product copy is scoped to matching legacy content", async () => 
   assert.deepEqual(two, edited);
   assert.equal(copy.isGeneratedProductCopy(one), true);
 });
+
+test("storefront promotional shipping claims are removed without hiding actual charges", () => {
+  for (const path of ["app/components/Hero.tsx", "app/components/WhyChooseUs.tsx", "app/product/[id]/page.tsx", "app/components/CartSummary.tsx"]) {
+    const source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /free[ -]shipping|₹100.{0,60}₹2,000/i, path);
+  }
+  const cart = readFileSync(new URL("../app/components/CartSummary.tsx", import.meta.url), "utf8");
+  assert.match(cart, /const total = subtotal \+ shippingCost/);
+  assert.match(cart, /<span>Shipping<\/span>/);
+  const policy = readFileSync(new URL("../app/shipping-policy/page.tsx", import.meta.url), "utf8");
+  assert.match(policy, /Orders below ₹2,000 have a shipping charge of ₹100/);
+});
