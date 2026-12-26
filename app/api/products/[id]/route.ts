@@ -7,6 +7,7 @@ import {
 import { logError } from "@/src/lib/logger";
 import { requireAdmin } from "@/src/lib/requireAdmin";
 import { validateStockQuantity } from "@/src/lib/validateStockQuantity";
+import { withBundledProductImage } from "@/src/lib/legacyBlobAssets";
 
 interface ProductBody {
   name?: string;
@@ -63,7 +64,7 @@ export async function GET(
       );
     }
 
-    return NextResponse.json(product);
+    return NextResponse.json(withBundledProductImage(product));
   } catch (error) {
     console.error(formatError(error));
     logError(error, { route: "/api/products/[id] GET" });

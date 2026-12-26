@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # Every Netlify build is a non-indexable trial until owner-approved cutover.
+  NEXT_PUBLIC_STORE_INDEXING_ENABLED = "false"
+  # Leave room for multipart and base64 overhead in Netlify Functions.
+  NEXT_PUBLIC_UPLOAD_MAX_BYTES = "4194304"

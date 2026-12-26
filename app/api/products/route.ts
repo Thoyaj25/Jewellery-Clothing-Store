@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getVisibleProducts, createProduct } from "@/src/services/productService";
 import { requireAdmin } from "@/src/lib/requireAdmin";
 import { validateStockQuantity } from "@/src/lib/validateStockQuantity";
+import { withBundledProductImage } from "@/src/lib/legacyBlobAssets";
 
 interface ProductBody {
   name: string;
@@ -51,7 +52,7 @@ export async function GET(req: NextRequest) {
       products = products.filter((product) => product.price <= maxValue);
     }
 
-    return NextResponse.json(products);
+    return NextResponse.json(products.map(withBundledProductImage));
   } catch (error) {
     console.error("PRODUCTS GET ERROR:", error);
 

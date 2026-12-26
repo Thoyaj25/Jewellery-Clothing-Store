@@ -23,7 +23,13 @@ function getPool(): Promise<Pool> {
         database: connectionUrl.pathname.replace(/^\//, ""),
         user: decodeURIComponent(connectionUrl.username),
         password: decodeURIComponent(connectionUrl.password),
-        ssl: { rejectUnauthorized: false },
+        // Netlify migration requires verified TLS against the original DNS name even
+        // when the socket uses a resolved IPv4 address. Preserve the existing
+        // Vercel behavior until its separate migration/security review.
+        ssl:
+          process.env.TRUSTED_IP_PROVIDER === "netlify" && process.env.VERCEL !== "1"
+            ? { rejectUnauthorized: true, servername: connectionUrl.hostname }
+            : { rejectUnauthorized: false },
         options: `endpoint=${endpoint}`,
         max: 5,
         idleTimeoutMillis: 20000,

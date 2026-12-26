@@ -1,3 +1,4 @@
+import { STORE_INDEXABLE } from "@/src/lib/storeOrigin";
 import StoreStructuredData from "@/app/components/StoreStructuredData";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -73,7 +74,7 @@ export async function generateMetadata({
       title: `${seo.title} | Ultimate Collections`,
       description: seo.description,
     },
-    robots: { index: true, follow: true },
+    robots: { index: STORE_INDEXABLE, follow: STORE_INDEXABLE },
   };
 }
 

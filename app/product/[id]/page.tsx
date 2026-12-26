@@ -1,3 +1,4 @@
+import { STORE_INDEXABLE, STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,7 +16,7 @@ import WishlistButton from "@/app/components/WishlistButton";
 
 export const dynamic = "force-dynamic";
 
-const BASE_URL = "https://ultimate-collections-store.vercel.app";
+const BASE_URL = STORE_ORIGIN;
 
 type Props = {
   params: Promise<{
@@ -95,8 +96,8 @@ export async function generateMetadata({
       images: [product.image],
     },
     robots: {
-      index: true,
-      follow: true,
+      index: STORE_INDEXABLE,
+      follow: STORE_INDEXABLE,
     },
   };
 }

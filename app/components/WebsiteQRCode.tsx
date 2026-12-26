@@ -1,8 +1,9 @@
 "use client";
 
+import { STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import { QRCodeSVG } from "qrcode.react";
 
-const STORE_URL = "https://ultimate-collections-store.vercel.app";
+const STORE_URL = STORE_ORIGIN;
 
 export default function WebsiteQRCode() {
   return (

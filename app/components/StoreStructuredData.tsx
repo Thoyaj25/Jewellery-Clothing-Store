@@ -1,5 +1,6 @@
+import { STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import type { Product } from "@/src/domain/product";
-const base = "https://ultimate-collections-store.vercel.app";
+const base = STORE_ORIGIN;
 export default function StoreStructuredData({ products, home = false }: { products: Product[]; home?: boolean }) {
   const data = [
     ...(home ? [{ "@context": "https://schema.org", "@type": "Organization", name: "Ultimate Collections", url: base, logo: `${base}/images/ultimate-collections-logo-transparent.png`, telephone: "+919490731606", email: "prasadpj509@gmail.com" }, { "@context": "https://schema.org", "@type": "WebSite", name: "Ultimate Collections", url: base }] : []),

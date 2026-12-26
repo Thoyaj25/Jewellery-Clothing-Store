@@ -1,3 +1,4 @@
+import { serverImageUploadLimit } from "@/src/lib/uploadLimits";
 import { NextRequest, NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
 import { requireAdmin } from "@/src/lib/requireAdmin";
@@ -30,11 +31,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const maxSize = 10 * 1024 * 1024;
+    const uploadLimit = serverImageUploadLimit();
 
-    if (file.size > maxSize) {
+    if (file.size > uploadLimit.maxBytes) {
       return NextResponse.json(
-        { error: "Image must be smaller than 10MB" },
+        { error: uploadLimit.message },
         { status: 400 }
       );
     }

@@ -1,3 +1,4 @@
+import { getTrustedClientIp } from "@/src/lib/trustedClientIp";
 import { NextResponse } from "next/server";
 import { createHmac } from "node:crypto";
 import { query } from "@/src/lib/db";
@@ -6,10 +7,10 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-vercel-forwarded-for")?.trim();
+    const ip = getTrustedClientIp(request);
     const secret = process.env.NEXTAUTH_SECRET;
 
-    if (!ip || !secret || ip.includes(",")) {
+    if (!ip || !secret) {
       return NextResponse.json(
         { error: "Order tracking is temporarily unavailable." },
         { status: 503 }
