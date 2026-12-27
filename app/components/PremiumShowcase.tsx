@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isNeonProductMediaPath } from "@/src/lib/neonProductMediaPath";
 import Link from "next/link";
 import type { Product } from "@/src/domain/product";
 import { getStorefrontCategory } from "@/src/lib/storefrontCategory";
@@ -104,7 +105,7 @@ export default function PremiumShowcase({ products }: Props) {
               }`}
             >
               <Image
-                src={card.product?.image ?? card.fallbackImage}
+                src={card.product?.image ?? card.fallbackImage} unoptimized={isNeonProductMediaPath(card.product?.image)}
                 alt={card.product?.name ?? card.fallbackName}
                 fill
                 sizes={

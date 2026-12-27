@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCart } from "../context/CartProvider";
 import { useWishlist } from "../context/WishlistProvider";
 import Image from "next/image";
+import { isNeonProductMediaPath } from "@/src/lib/neonProductMediaPath";
 import { ShoppingCart } from "lucide-react";
 import { toast } from "react-toastify";
 
@@ -51,7 +52,7 @@ export default function ProductCard({
       {/* Product Image */}
       <Link href={`/product/${product.id}`} className="uc-product-thumbnail block w-full aspect-square overflow-hidden bg-gradient-to-br from-amber-950/20 to-black relative">
        <Image
-  src={product.image}
+  src={product.image} unoptimized={isNeonProductMediaPath(product.image)}
   alt={product.name}
   width={500}
   height={500}

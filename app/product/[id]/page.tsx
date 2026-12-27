@@ -1,5 +1,6 @@
 import { STORE_INDEXABLE, STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import Image from "next/image";
+import { isNeonProductMediaPath } from "@/src/lib/neonProductMediaPath";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -159,7 +160,7 @@ export default async function ProductById({ params }: Props) {
       <div className="grid grid-cols-1 gap-8 md:!grid-cols-2">
         <div>
           <Image
-            src={product.image}
+            src={product.image} unoptimized={isNeonProductMediaPath(product.image)}
             alt={product.name}
             width={600}
             height={600}

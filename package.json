@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1197.0",
     "@huggingface/transformers": "^4.3.1",
     "@neondatabase/serverless": "^1.1.0",
     "@netlify/functions": "7.1.1",

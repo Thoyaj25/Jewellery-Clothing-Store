@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { isNeonProductMediaPath } from "@/src/lib/neonProductMediaPath";
 import { X } from "lucide-react";
 
 type Props = {
@@ -72,7 +73,7 @@ export default function ProductImageViewer({ src, alt }: Props) {
 
           <div className="relative h-[85vh] w-full max-w-5xl">
             <Image
-              src={src}
+              src={src} unoptimized={isNeonProductMediaPath(src)}
               alt={alt}
               fill
               sizes="100vw"
