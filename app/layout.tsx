@@ -93,7 +93,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased${new URL(STORE_ORIGIN).hostname.endsWith(".netlify.app") ? " uc-netlify-badge-space" : ""}`}
     >
       <body className="min-h-screen flex flex-col bg-black text-white">
         <CartProvider>

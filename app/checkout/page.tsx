@@ -521,7 +521,7 @@ export default function CheckoutPage() {
             </section>
           </div>
 
-          <aside className="h-fit rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 lg:sticky lg:top-6">
+          <aside className="uc-checkout-summary h-fit rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 lg:sticky lg:top-6">
             <h2 className="mb-6 text-xl font-bold">
               Order Summary
             </h2>
