@@ -1,5 +1,6 @@
 "use client";
 
+import { buildStoreWhatsAppUrl } from "@/src/lib/storeWhatsApp";
 import { usePathname } from "next/navigation";
 import FloatingFacebook from "./FloatingFacebook";
 import FloatingWhatsApp from "./FloatingWhatsApp";
@@ -21,7 +22,7 @@ export default function StorefrontFloatingSocials() {
         <FloatingInstagram />
       </div>
       <nav className="uc-mobile-floating-socials" aria-label="Contact Ultimate Collections">
-        <a href="https://wa.me/919490731606?text=Hello%20Ultimate%20Collections%21%20I%20would%20like%20to%20know%20more%20about%20your%20products" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="WhatsApp" className="uc-mobile-social bg-green-600 text-white">
+        <a href={buildStoreWhatsAppUrl("Hello Ultimate Collections! I would like to know more about your products")} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="WhatsApp" className="uc-mobile-social bg-green-600 text-white">
           <WhatsAppIcon className="h-6 w-6" />
         </a>
         <a href="https://instagram.com/durgapj.badri" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="uc-mobile-social bg-gradient-to-tr from-purple-600 via-pink-500 to-orange-400 text-white">

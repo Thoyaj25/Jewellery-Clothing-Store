@@ -1,5 +1,6 @@
 "use client";
 
+import { STORE_WHATSAPP_NUMBER, buildStoreWhatsAppUrl } from "@/src/lib/storeWhatsApp";
 import { trackEvent } from "@/src/lib/analytics";
 
 import React from "react";
@@ -19,9 +20,9 @@ export default function OrderButtons({
   const { items } = useCart();
 
   const openWhatsApp = () => {
-    if (!whatsappNumber) return;
+    if (whatsappNumber !== STORE_WHATSAPP_NUMBER) return;
     const msg = buildProductWhatsAppOrderMessage(product, items);
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    const url = buildStoreWhatsAppUrl(msg);
     trackEvent("whatsapp_click", {
       item_id: String(product.id),
       page_path: window.location.pathname,
@@ -31,7 +32,7 @@ export default function OrderButtons({
 
   return (
     <div className="w-full flex flex-wrap items-center gap-3">
-      {whatsappNumber && (
+      {whatsappNumber === STORE_WHATSAPP_NUMBER && (
         <button
           type="button"
           onClick={openWhatsApp}

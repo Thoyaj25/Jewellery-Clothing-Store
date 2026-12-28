@@ -1,3 +1,4 @@
+import { STORE_WHATSAPP_DISPLAY, STORE_TELEPHONE_URI, buildStoreWhatsAppUrl } from "@/src/lib/storeWhatsApp";
 import type { Metadata } from "next";
 import ContactEnquiryForm from "@/app/components/ContactEnquiryForm";
 
@@ -66,14 +67,22 @@ export default function ContactPage() {
               {/* Phone */}
               <div>
                 <p className="text-amber-500 text-sm uppercase tracking-wider mb-2">
-                  📞 Phone
+                  📞 Phone / WhatsApp Business
                 </p>
 
                 <a
-                  href="tel:+919490731606"
+                  href={STORE_TELEPHONE_URI}
                   className="text-zinc-300 hover:text-amber-500 transition"
                 >
-                  +91 94907 31606
+                  {STORE_WHATSAPP_DISPLAY}
+                </a>
+                <a
+                  href={buildStoreWhatsAppUrl("Hello Ultimate Collections, I have a product enquiry.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 block text-emerald-300 underline underline-offset-2 hover:text-emerald-200"
+                >
+                  Chat on WhatsApp
                 </a>
               </div>
 

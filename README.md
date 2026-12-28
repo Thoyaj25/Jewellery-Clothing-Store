@@ -265,9 +265,11 @@ ADMIN_PASS=
 CONTACT_WHATSAPP=
 INSTAGRAM_HANDLE=
 
-NEXT_PUBLIC_CONTACT_WHATSAPP=
+NEXT_PUBLIC_CONTACT_WHATSAPP=918618848949
 NEXT_PUBLIC_INSTAGRAM_HANDLE=
 ```
+
+The public storefront WhatsApp Business destination is centralized in `src/lib/storeWhatsApp.ts`. Checkout requires `NEXT_PUBLIC_CONTACT_WHATSAPP` to match the approved destination at build time; a missing or mismatched value prevents order submission. Changing a deployed public environment variable requires a new reviewed build. Never send live WhatsApp messages or submit real orders during private QA.
 
 ---
 

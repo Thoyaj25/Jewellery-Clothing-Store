@@ -1,5 +1,6 @@
 "use client";
 
+import { buildStoreWhatsAppUrl } from "@/src/lib/storeWhatsApp";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { finderCategories, finderOccasions } from "@/src/lib/shoppingFinder";
@@ -78,7 +79,7 @@ export default function ShoppingProductFinder({ onBack, onSelect }: { onBack: ()
           <p className="text-sm text-zinc-200">
             {result.kind === "error" ? "Product search is unavailable right now." : "No in-stock matches. Try a different category, occasion, or budget."}{" "}
             <a
-              href="https://wa.me/919490731606"
+              href={buildStoreWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-amber-200 underline"

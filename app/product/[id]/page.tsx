@@ -1,3 +1,4 @@
+import { STORE_WHATSAPP_NUMBER } from "@/src/lib/storeWhatsApp";
 import { STORE_INDEXABLE, STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import Image from "next/image";
 import { isNeonProductMediaPath } from "@/src/lib/neonProductMediaPath";
@@ -248,7 +249,7 @@ export default async function ProductById({ params }: Props) {
                 name: product.name,
                 price,
               }}
-              whatsappNumber={process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "919490731606"}
+              whatsappNumber={STORE_WHATSAPP_NUMBER}
               instagramHandle={process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE}
             />
           </div>
