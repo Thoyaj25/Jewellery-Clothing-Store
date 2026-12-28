@@ -1,3 +1,5 @@
+import { getTrustedClientIp } from "@/src/lib/trustedClientIp";
+import { STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import { NextRequest, NextResponse } from "next/server";
 import { createHmac } from "node:crypto";
 import { Resend } from "resend";
@@ -18,10 +20,10 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const ip = request.headers.get("x-vercel-forwarded-for")?.trim();
+    const ip = getTrustedClientIp(request);
     const secret = process.env.NEXTAUTH_SECRET;
 
-    if (!ip || !secret || ip.includes(",")) {
+    if (!ip || !secret) {
       return NextResponse.json(
         { error: "Review submission is temporarily unavailable." },
         { status: 503 }
@@ -129,7 +131,7 @@ export async function POST(request: NextRequest) {
             <p>${escapeHtml(review).replace(/\n/g, "<br>")}</p>
             <p><strong>Status:</strong> Pending Approval</p>
             <hr />
-            <p><a href="https://ultimate-collections-store.vercel.app/admin/reviews">Open Admin Reviews Dashboard</a></p>
+            <p><a href="${STORE_ORIGIN}/admin/reviews">Open Admin Reviews Dashboard</a></p>
           `,
         });
 

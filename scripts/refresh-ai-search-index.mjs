@@ -1,7 +1,8 @@
+import { resolveMaintenanceOrigin } from "./store-origin.mjs";
 import fs from "node:fs/promises";
 import { pipeline } from "@huggingface/transformers";
 
-const ORIGIN = "https://ultimate-collections-store.vercel.app";
+const ORIGIN = resolveMaintenanceOrigin();
 const INDEX_PATH = "public/ai-search/search-index.json";
 const OUTPUT_PATH = "/tmp/ultimate-collections-image-search/refreshed-index.json";
 

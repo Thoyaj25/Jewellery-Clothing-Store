@@ -1,5 +1,6 @@
 "use client";
 
+import { getCheckoutWhatsAppNumber, buildStoreWhatsAppUrl } from "@/src/lib/storeWhatsApp";
 import { getShippingCharge } from "@/src/lib/shipping";
 import { trackEvent, analyticsItem } from "@/src/lib/analytics";
 
@@ -136,7 +137,7 @@ export default function CheckoutPage() {
 
     if (isSubmitting) return;
 
-    const whatsappNumber = process.env.NEXT_PUBLIC_CONTACT_WHATSAPP;
+    const whatsappNumber = getCheckoutWhatsAppNumber();
 
     if (!whatsappNumber) {
       window.alert("WhatsApp ordering is currently unavailable.");
@@ -233,7 +234,7 @@ export default function CheckoutPage() {
         "Please confirm product availability, payment options and delivery details. I understand my order is awaiting confirmation and I should not make payment until Ultimate Collections provides instructions."
       );
 
-      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+      const url = buildStoreWhatsAppUrl(lines.join("\n"));
 
       setWhatsappRetryUrl(url);
       setConfirmedOrderReference(orderReference);
@@ -520,7 +521,7 @@ export default function CheckoutPage() {
             </section>
           </div>
 
-          <aside className="h-fit rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 lg:sticky lg:top-6">
+          <aside className="uc-checkout-summary h-fit rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 lg:sticky lg:top-6">
             <h2 className="mb-6 text-xl font-bold">
               Order Summary
             </h2>

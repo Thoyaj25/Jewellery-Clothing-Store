@@ -1,9 +1,11 @@
 "use client";
 
+import { STORE_WHATSAPP_NUMBER, buildStoreWhatsAppUrl } from "@/src/lib/storeWhatsApp";
 import Link from "next/link";
 import { useCart } from "../context/CartProvider";
 import { useWishlist } from "../context/WishlistProvider";
 import Image from "next/image";
+import { isNeonProductMediaPath } from "@/src/lib/neonProductMediaPath";
 import { ShoppingCart } from "lucide-react";
 import { toast } from "react-toastify";
 
@@ -51,7 +53,7 @@ export default function ProductCard({
       {/* Product Image */}
       <Link href={`/product/${product.id}`} className="uc-product-thumbnail block w-full aspect-square overflow-hidden bg-gradient-to-br from-amber-950/20 to-black relative">
        <Image
-  src={product.image}
+  src={product.image} unoptimized={isNeonProductMediaPath(product.image)}
   alt={product.name}
   width={500}
   height={500}
@@ -171,11 +173,11 @@ export default function ProductCard({
             View Details
           </Link>
           {/* Ordering via WhatsApp / Instagram - values passed from server page */}
-          {whatsappNumber && (
+          {whatsappNumber === STORE_WHATSAPP_NUMBER && (
             <a
-              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+              href={buildStoreWhatsAppUrl(
                 `Hi, I'm interested in ${product.name} (ID: ${product.id}). Please share details.`
-              )}`}
+              )}
               target="_blank"
               rel="noreferrer"
               className="block w-full text-center px-4 py-3 md:py-2 border border-amber-600/30 text-black bg-amber-100 rounded-lg hover:bg-amber-200 transition-colors text-sm"

@@ -1,9 +1,9 @@
+import { STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import { getProducts, isGeneratedProductCopy } from "@/src/lib/getProducts";
 
 export const dynamic = "force-dynamic";
 
-const BASE_URL =
-  "https://ultimate-collections-store.vercel.app";
+const BASE_URL = STORE_ORIGIN;
 
 function escapeXml(value: unknown): string {
   return String(value ?? "")

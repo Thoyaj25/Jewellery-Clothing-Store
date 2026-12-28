@@ -1,4 +1,7 @@
+import { STORE_WHATSAPP_NUMBER } from "@/src/lib/storeWhatsApp";
+import { STORE_INDEXABLE, STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import Image from "next/image";
+import { isNeonProductMediaPath } from "@/src/lib/neonProductMediaPath";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -15,7 +18,7 @@ import WishlistButton from "@/app/components/WishlistButton";
 
 export const dynamic = "force-dynamic";
 
-const BASE_URL = "https://ultimate-collections-store.vercel.app";
+const BASE_URL = STORE_ORIGIN;
 
 type Props = {
   params: Promise<{
@@ -95,8 +98,8 @@ export async function generateMetadata({
       images: [product.image],
     },
     robots: {
-      index: true,
-      follow: true,
+      index: STORE_INDEXABLE,
+      follow: STORE_INDEXABLE,
     },
   };
 }
@@ -158,7 +161,7 @@ export default async function ProductById({ params }: Props) {
       <div className="grid grid-cols-1 gap-8 md:!grid-cols-2">
         <div>
           <Image
-            src={product.image}
+            src={product.image} unoptimized={isNeonProductMediaPath(product.image)}
             alt={product.name}
             width={600}
             height={600}
@@ -246,7 +249,7 @@ export default async function ProductById({ params }: Props) {
                 name: product.name,
                 price,
               }}
-              whatsappNumber={process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "919490731606"}
+              whatsappNumber={STORE_WHATSAPP_NUMBER}
               instagramHandle={process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE}
             />
           </div>

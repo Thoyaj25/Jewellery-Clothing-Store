@@ -1,3 +1,4 @@
+import { getTrustedClientIp } from "@/src/lib/trustedClientIp";
 import { NextRequest, NextResponse } from "next/server";
 import { hash } from "bcryptjs";
 import { createHmac } from "node:crypto";
@@ -39,11 +40,8 @@ export async function POST(request: NextRequest) {
     const password =
       typeof body.password === "string" ? body.password : "";
 
-    // Production runs behind Vercel's trusted edge.
-    // Do not accept arbitrary forwarded IPs from untrusted proxies.
-    const clientIp = request.headers
-      .get("x-vercel-forwarded-for")
-      ?.trim();
+    // Trust only verified platform connection metadata.
+    const clientIp = getTrustedClientIp(request);
 
     if (!clientIp || !process.env.NEXTAUTH_SECRET) {
       return NextResponse.json(

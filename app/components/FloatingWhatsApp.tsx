@@ -1,5 +1,6 @@
 "use client";
 
+import { buildStoreWhatsAppUrl } from "@/src/lib/storeWhatsApp";
 import { useEffect, useState } from "react";
 import { WhatsAppIcon } from "@/app/components/SocialIcons";
 import { usePathname } from "next/navigation";
@@ -17,7 +18,7 @@ export default function FloatingWhatsApp() {
 
   return (
     <a
-      href="https://wa.me/919490731606?text=Hello%20Ultimate%20Collections%21%20I%20would%20like%20to%20know%20more%20about%20your%20products"
+      href={buildStoreWhatsAppUrl("Hello Ultimate Collections! I would like to know more about your products")}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-4 sm:right-6 z-50"

@@ -1,5 +1,6 @@
 "use client";
 
+import { buildStoreWhatsAppUrl } from "@/src/lib/storeWhatsApp";
 import Link from "next/link";
 
 interface CartSummaryProps {
@@ -60,7 +61,7 @@ export default function CartSummary({
 
       <div className="mt-6 space-y-2 border-t border-zinc-700 pt-6 text-center text-xs text-zinc-400">
         <p>Payment and delivery details confirmed on WhatsApp</p>
-        <a href="https://wa.me/919490731606?text=Hello%20Ultimate%20Collections%2C%20I%20have%20a%20question%20about%20my%20cart." target="_blank" rel="noopener noreferrer" className="block text-emerald-300 underline">Ask about your cart on WhatsApp</a>
+        <a href={buildStoreWhatsAppUrl("Hello Ultimate Collections, I have a question about my cart.")} target="_blank" rel="noopener noreferrer" className="block text-emerald-300 underline">Ask about your cart on WhatsApp</a>
         <Link href="/returns-refunds" className="underline underline-offset-2">
           See returns and exchanges policy
         </Link>

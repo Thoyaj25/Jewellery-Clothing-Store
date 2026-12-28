@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { isNeonProductMediaPath } from "@/src/lib/neonProductMediaPath";
+import { resolveLegacyBlobImage } from "@/src/lib/legacyBlobAssets";
 
 import type { Product } from "@/src/types/product";
 
@@ -31,7 +33,7 @@ export default function InventoryRow({
 
       <td className="px-4 py-3">
         <Image
-          src={product.image}
+          src={resolveLegacyBlobImage(product.id, product.image)} unoptimized={isNeonProductMediaPath(product.image)}
           alt={product.name}
           width={56}
           height={56}

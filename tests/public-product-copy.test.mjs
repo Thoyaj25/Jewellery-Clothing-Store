@@ -30,11 +30,13 @@ const original = {
 function setup(products) {
   const copy = load("src/lib/getProducts.ts", {
     "@/src/services/productService": { getVisibleProducts: async () => products },
+    "@/src/lib/legacyBlobAssets": load("src/lib/legacyBlobAssets.ts", {}),
   });
   return {
     ...copy,
     feed: load("app/api/google-shopping-feed/route.ts", {
       "@/src/lib/getProducts": copy,
+      "@/src/lib/storeOrigin": { STORE_ORIGIN: "https://ultimate-collections-store.vercel.app" },
     }).GET,
   };
 }

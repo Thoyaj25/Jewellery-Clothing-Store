@@ -1,3 +1,4 @@
+import { getTrustedClientIp } from "@/src/lib/trustedClientIp";
 import { getShippingCharge } from "@/src/lib/shipping";
 import { NextResponse } from "next/server";
 import { createHmac } from "node:crypto";
@@ -42,10 +43,10 @@ export async function POST(request: Request) {
     }
 
     // Limit valid guest order submissions without storing raw IP addresses.
-    const ip = request.headers.get("x-vercel-forwarded-for")?.trim();
+    const ip = getTrustedClientIp(request);
     const secret = process.env.NEXTAUTH_SECRET;
 
-    if (!ip || !secret || ip.includes(",")) {
+    if (!ip || !secret) {
       return NextResponse.json(
         { success: false, error: "Order submission is temporarily unavailable." },
         { status: 503 }

@@ -1,3 +1,4 @@
+import { serverImageUploadLimit } from "@/src/lib/uploadLimits";
 import { NextRequest, NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
 import { requireAdmin } from "@/src/lib/requireAdmin";
@@ -30,13 +31,29 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const maxSize = 10 * 1024 * 1024;
+    const uploadLimit = serverImageUploadLimit();
 
-    if (file.size > maxSize) {
+    if (file.size > uploadLimit.maxBytes) {
       return NextResponse.json(
-        { error: "Image must be smaller than 10MB" },
+        { error: uploadLimit.message },
         { status: 400 }
       );
+    }
+
+    // The new provider is opt-in. A staged fixture must never fall back to
+    // Cloudinary or another existing production integration.
+    if (process.env.UC_PRODUCT_UPLOAD_PROVIDER === "neon") {
+      const media = await import("@/src/lib/neonProductMedia");
+      try {
+        const url = await media.uploadNeonProductMedia(req, file);
+        return NextResponse.json({ success: true, url });
+      } catch (error) {
+        if (error instanceof media.MediaInputError) return NextResponse.json({ error: error.message }, { status: 400 });
+        return NextResponse.json({ error: "Media storage unavailable" }, { status: 503 });
+      }
+    }
+    if (process.env.UC_MEDIA_STAGING_TEST === "true" || process.env.UC_PRODUCT_UPLOAD_PROVIDER) {
+      return NextResponse.json({ error: "Media storage unavailable" }, { status: 503 });
     }
 
     const bytes = await file.arrayBuffer();

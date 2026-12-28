@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { isNeonProductMediaPath } from "@/src/lib/neonProductMediaPath";
 import { useCart } from "../context/CartProvider";
 
 interface CartItemProps {
@@ -39,7 +40,7 @@ export default function CartItem({
       {/* Product Image */}
       <div className="flex-shrink-0">
   <Image
-    src={image || "/placeholder.jpg"}
+    src={image || "/placeholder.jpg"} unoptimized={isNeonProductMediaPath(image)}
     alt={name}
     width={96}
     height={96}

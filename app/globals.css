@@ -60,6 +60,29 @@ body {
   color: #000000;
 }
 
+/* Reserve space for the hosting provider's mandatory Free-plan badge without
+   styling or obscuring the provider iframe. Scope the inset to Netlify builds. */
+.uc-netlify-badge-space { --uc-host-badge-clearance: 72px; scroll-padding-bottom: var(--uc-host-badge-clearance); }
+.uc-netlify-badge-space body { padding-bottom: var(--uc-host-badge-clearance); }
+@media (min-width: 768px) {
+  .uc-netlify-badge-space .uc-desktop-floating-socials > a { translate: 0 calc(-1 * var(--uc-host-badge-clearance)); }
+}
+@media (min-width: 768px) and (max-height: 440px) {
+  /* Keep the full-size touch targets in view on short laptop/landscape windows. */
+  .uc-netlify-badge-space .uc-desktop-floating-socials {
+    position: fixed; right: 1.5rem; bottom: calc(var(--uc-host-badge-clearance) + 12px);
+    display: flex; align-items: center; gap: 12px; z-index: 60;
+  }
+  .uc-netlify-badge-space .uc-desktop-floating-socials > a {
+    position: static !important; translate: none; flex-shrink: 0;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 600px) {
+  /* A tall sticky order summary can trap its action below a short viewport. */
+  .uc-netlify-badge-space .uc-checkout-summary { position: static; }
+}
+
 /* Storefront layout safeguards: keep controls clear at common viewport sizes. */
 .uc-product-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .uc-product-grid > * { min-width: 0; }
@@ -95,13 +118,14 @@ body {
   @supports selector(body:has(.uc-storefront-dock)) and (height: 100dvh) {
     html:has(.uc-storefront-dock[data-browse="true"]) { overflow: hidden; }
     body:has(.uc-storefront-dock[data-browse="true"]) {
-      height: calc(100dvh - 61px - env(safe-area-inset-bottom, 0px));
+      height: calc(100dvh - 61px - env(safe-area-inset-bottom, 0px) - var(--uc-host-badge-clearance, 0px));
       min-height: 0; overflow-y: auto; overflow-x: hidden;
     }
+    .uc-netlify-badge-space body:has(.uc-storefront-dock[data-browse="true"]) { padding-bottom: 0; }
     body:has(.uc-storefront-dock[data-browse="true"]) > header,
     body:has(.uc-storefront-dock[data-browse="true"]) > footer { flex-shrink: 0; }
     body:has(.uc-storefront-dock[data-browse="true"]) > main { flex: 1 0 auto; }
-    .uc-storefront-dock[data-browse="true"] { position: fixed; inset: auto 0 0; height: var(--uc-dock-height); }
-    body:has(.uc-storefront-dock[data-browse="true"]) .Toastify__toast-container--bottom-center { bottom: calc(61px + env(safe-area-inset-bottom, 0px)); }
+    .uc-storefront-dock[data-browse="true"] { position: fixed; inset: auto 0 var(--uc-host-badge-clearance, 0px); height: var(--uc-dock-height); }
+    body:has(.uc-storefront-dock[data-browse="true"]) .Toastify__toast-container--bottom-center { bottom: calc(61px + env(safe-area-inset-bottom, 0px) + var(--uc-host-badge-clearance, 0px)); }
   }
 }

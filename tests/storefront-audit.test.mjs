@@ -26,7 +26,7 @@ test("formatted Indian currency keeps fractional prices and spacing consistent",
 test("corrected product copy is scoped to matching legacy content", async () => {
   const item = {id:28, name:"Mayuri Salwar Suit Set", category:"Kurtis", description:"Premium cotton kurti.", stockQuantity:null, price:1650, image:"/example.jpg"};
   const edited = {...item, description:"Owner-approved updated description."};
-  const copy = load("src/lib/getProducts.ts", {"@/src/services/productService": {getVisibleProducts: async () => [item, edited]}});
+  const copy = load("src/lib/getProducts.ts", {"@/src/services/productService": {getVisibleProducts: async () => [item, edited]}, "@/src/lib/legacyBlobAssets": load("src/lib/legacyBlobAssets.ts")});
   const [one, two] = await copy.getProducts();
   assert.match(one.description, /salwar suit set/i);
   assert.equal(one.price, item.price);

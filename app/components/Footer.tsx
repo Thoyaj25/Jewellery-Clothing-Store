@@ -1,3 +1,4 @@
+import { STORE_WHATSAPP_DISPLAY, STORE_TELEPHONE_URI, buildStoreWhatsAppUrl } from "@/src/lib/storeWhatsApp";
 import {
   InstagramIcon,
   FacebookIcon,
@@ -23,7 +24,7 @@ export default function Footer() {
         </p>
 
         <p className="text-gray-300 text-sm mt-2">
-          📞 <a href="tel:+919490731606">+91 94907 31606</a>
+          📞 <a href={STORE_TELEPHONE_URI}>{STORE_WHATSAPP_DISPLAY}</a>
         </p>
 
         <p className="text-gray-300 text-sm">
@@ -49,7 +50,7 @@ export default function Footer() {
             },
             {
               name: "WhatsApp",
-              href: "https://wa.me/919490731606?text=Hello%20Ultimate%20Collections%2C%20I%20have%20a%20product%20enquiry.",
+              href: buildStoreWhatsAppUrl("Hello Ultimate Collections, I have a product enquiry."),
               color: "bg-[#25D366]",
               Icon: WhatsAppIcon,
             },

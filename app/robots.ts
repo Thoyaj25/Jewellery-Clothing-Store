@@ -1,6 +1,8 @@
+import { STORE_INDEXABLE, STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
+  if (!STORE_INDEXABLE) return { rules: { userAgent: "*", disallow: "/" } };
   return {
     rules: {
       userAgent: "*",
@@ -11,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
         "/api/",
       ],
     },
-    sitemap: "https://ultimate-collections-store.vercel.app/sitemap.xml",
-    host: "https://ultimate-collections-store.vercel.app",
+    sitemap: `${STORE_ORIGIN}/sitemap.xml`,
+    host: STORE_ORIGIN,
   };
 }

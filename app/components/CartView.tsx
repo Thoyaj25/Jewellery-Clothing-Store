@@ -1,6 +1,7 @@
 "use client";
 
 import { getShippingCharge } from "@/src/lib/shipping";
+import { resolveLegacyBlobImage } from "@/src/lib/legacyBlobAssets";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "../context/CartProvider";
@@ -125,7 +126,7 @@ export default function CartView() {
                   id={item.id}
                   name={item.name}
                   price={item.price}
-                  image={item.image}
+                  image={item.image ? resolveLegacyBlobImage(item.id, item.image) : item.image}
                   quantity={item.quantity}
                   availableQuantity={availableStock[Number(item.id)]}
                 />
