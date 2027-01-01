@@ -5,9 +5,9 @@ import Link from "next/link";
 import { getProducts } from "@/src/lib/getProducts";
 import ProductCard from "../components/ProductCard";
 import {
-  JEWELLERY_COLLECTIONS,
   getJewelleryCollection,
 } from "@/src/lib/jewelleryCollections";
+import { PUBLIC_JEWELLERY_COLLECTIONS as COLLECTIONS, resolveJewelleryCollection, jewelleryCollectionPath } from "@/src/lib/jewellerySeo";
 
 export const dynamic = "force-dynamic";
 
@@ -44,18 +44,12 @@ export async function generateMetadata({
   searchParams: Promise<{ collection?: string | string[] }>;
 }): Promise<Metadata> {
   const params = await searchParams;
-  const requested =
-    typeof params.collection === "string" ? params.collection : undefined;
-
-  const selected = COLLECTIONS.includes(
-    requested as (typeof COLLECTIONS)[number]
-  ) ? requested! : COLLECTIONS[0];
-
-  const seo = requested ? COLLECTION_SEO[selected] : { title: "Imitation & Bridal Jewellery Collections", description: "Explore imitation jewellery, bridal sets, harams, bangles and necklace sets at Ultimate Collections." };
-  const canonical =
-    selected === COLLECTIONS[0]
-      ? "/jewellery"
-      : `/jewellery?collection=${encodeURIComponent(selected)}`;
+  const selected = resolveJewelleryCollection(params.collection);
+  const seo = selected ? COLLECTION_SEO[selected] : {
+    title: "Imitation & Bridal Jewellery Collections",
+    description: "Browse all our jewellery collections, from bridal sets and long harams to handmade bangles, kadas, necklaces and earrings.",
+  };
+  const canonical = jewelleryCollectionPath(selected);
 
   return {
     title: seo.title,
@@ -77,11 +71,6 @@ export async function generateMetadata({
     robots: { index: STORE_INDEXABLE, follow: STORE_INDEXABLE },
   };
 }
-
-const COLLECTIONS = [
-  ...JEWELLERY_COLLECTIONS,
-  "Other Jewellery",
-] as const;
 
 // Reviewed existing jewellery products outside the five main groups.
 // New Earrings and Other Jewellery products are included automatically.
@@ -119,24 +108,24 @@ export default async function JewelleryPage({
     return { name, products };
   });
 
-  const requested = typeof params.collection === "string"
-    ? params.collection
-    : undefined;
-
-  const selected = groups.find(
-    (group) => group.name === requested
-  ) ?? groups[0];
+  const requested = resolveJewelleryCollection(params.collection);
+  const selected = groups.find((group) => group.name === requested);
+  // The parent is a genuine collection overview, not a duplicate Bridal Sets page.
+  const visibleGroups = selected ? [selected] : groups.map((group) => ({
+    ...group,
+    products: group.products.slice(0, 3),
+  }));
 
   return (
     <section className="min-h-screen bg-black px-4 py-12 text-white">
-      <StoreStructuredData products={selected.products} />
+      <StoreStructuredData products={visibleGroups.flatMap((group) => group.products)} />
       <div className="mx-auto max-w-6xl">
         <header className="mb-10 text-center">
           <h1 className="font-serif text-3xl text-amber-400 sm:text-4xl">
-            Explore Our Jewellery Collections
+            {selected ? selected.name : "Explore Our Jewellery Collections"}
           </h1>
           <p className="mt-3 text-zinc-400">
-            Discover beautiful designs for every occasion.
+            {selected ? COLLECTION_SEO[selected.name].description : "Discover all our jewellery collections, then explore each collection in full."}
           </p>
         </header>
 
@@ -145,12 +134,12 @@ export default async function JewelleryPage({
           className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3"
         >
           {groups.map((group) => {
-            const active = group.name === selected.name;
+            const active = group.name === selected?.name;
 
             return (
               <Link
                 key={group.name}
-                href={`/jewellery?collection=${encodeURIComponent(group.name)}`}
+                href={jewelleryCollectionPath(group.name)}
                 aria-current={active ? "page" : undefined}
                 className={`rounded-xl border p-4 text-center transition ${
                   active
@@ -169,31 +158,39 @@ export default async function JewelleryPage({
           })}
         </nav>
 
-        <section>
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-serif text-2xl text-amber-400">
-              {selected.name}
-            </h2>
-            <Link
-              href="/products"
-              className="text-sm text-amber-300 hover:underline"
-            >
-              Shop All Products
-            </Link>
-          </div>
+        {selected && (
+          <Link href="/jewellery" className="mb-8 inline-block text-sm text-amber-300 hover:underline">
+            ← All jewellery collections
+          </Link>
+        )}
 
-          {selected.products.length === 0 ? (
-            <p className="py-12 text-center text-zinc-400">
-              No products currently available in this collection.
-            </p>
-          ) : (
-            <div className="uc-product-grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {selected.products.map((product, index) => (
-                <ProductCard key={product.id} product={product} priorityImage={index === 0} />
-              ))}
+        {visibleGroups.map((group) => (
+          <section key={group.name} className="mb-12">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-serif text-2xl text-amber-400">
+                {group.name}
+              </h2>
+              <Link
+                href={selected ? "/products" : jewelleryCollectionPath(group.name)}
+                className="text-sm text-amber-300 hover:underline"
+              >
+                {selected ? "Shop All Products" : `View all ${group.name}`}
+              </Link>
             </div>
-          )}
-        </section>
+
+            {group.products.length === 0 ? (
+              <p className="py-12 text-center text-zinc-400">
+                No products currently available in this collection.
+              </p>
+            ) : (
+              <div className="uc-product-grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {group.products.map((product, index) => (
+                  <ProductCard key={product.id} product={product} priorityImage={index === 0 && group === visibleGroups[0]} />
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
       </div>
     </section>
   );

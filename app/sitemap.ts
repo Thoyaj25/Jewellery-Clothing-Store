@@ -1,7 +1,7 @@
 import { STORE_ORIGIN } from "@/src/lib/storeOrigin";
 import type { MetadataRoute } from "next";
 import { getProducts } from "@/src/lib/getProducts";
-import { JEWELLERY_COLLECTIONS } from "@/src/lib/jewelleryCollections";
+import { PUBLIC_JEWELLERY_COLLECTIONS, jewelleryCollectionPath } from "@/src/lib/jewellerySeo";
 
 export const dynamic = "force-dynamic";
 
@@ -30,11 +30,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === "" ? 1 : path === "/jewellery" || path === "/products" ? 0.9 : 0.5,
   }));
 
-  const collectionPages: MetadataRoute.Sitemap = [
-    ...JEWELLERY_COLLECTIONS.filter((name) => name !== "Bridal Sets"),
-    "Other Jewellery",
-  ].map((collection) => ({
-    url: `${BASE_URL}/jewellery?collection=${encodeURIComponent(collection)}`,
+  const collectionPages: MetadataRoute.Sitemap = PUBLIC_JEWELLERY_COLLECTIONS.map((collection) => ({
+    url: `${BASE_URL}${jewelleryCollectionPath(collection)}`,
     changeFrequency: "weekly",
     priority: 0.8,
   }));

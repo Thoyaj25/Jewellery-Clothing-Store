@@ -23,8 +23,14 @@ export default async function Testimonials() {
             Loved By Customers
           </h2>
           <p className="mt-4 text-gray-400">
-            Customer reviews are coming soon.
+            Have you shopped with us? We welcome your feedback.
           </p>
+          <Link
+            href="/reviews"
+            className="mt-6 inline-block rounded-lg border border-amber-500 px-6 py-3 text-amber-300 hover:bg-amber-500 hover:text-black"
+          >
+            Share Your Experience
+          </Link>
         </div>
       </section>
     );

@@ -1,6 +1,24 @@
+import { createQuotaAwareVisualSearchCache } from "./visualSearchCache";
+
 // Load the AI runtime only when image search is requested.
 async function loadExtractor() {
-  const { pipeline } = await import("@huggingface/transformers");
+  const { pipeline, env } = await import("@huggingface/transformers");
+
+  if (typeof window !== "undefined" && env.useBrowserCache) {
+    try {
+      // Preserve the library's existing named cache and cached entries.
+      const cache = await window.caches.open(env.cacheKey);
+      env.customCache = createQuotaAwareVisualSearchCache(
+        cache,
+        navigator.storage?.estimate?.bind(navigator.storage),
+      );
+      env.useCustomCache = true;
+    } catch {
+      // Restricted browser storage must not stop visual search.
+      env.useBrowserCache = false;
+      env.useWasmCache = false;
+    }
+  }
   return pipeline(
     "image-feature-extraction",
     MODEL_ID,

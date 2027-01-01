@@ -70,7 +70,7 @@ test("approved contact values, URL encoding, and fail-closed checkout configurat
 
 test("footer and contact page display business number, direct call and WhatsApp link", () => {
   for (const [path, deps] of [
-    ["app/components/Footer.tsx", {}],
+    ["app/components/Footer.tsx", {"./CopyrightYear": "copyright-year", "@/src/lib/storeClock": { getStoreYear: () => 2027 }}],
     ["app/contact/page.tsx", {"@/app/components/ContactEnquiryForm": "enquiry-form"}],
   ]) {
     const page = mockComponent(path, deps);

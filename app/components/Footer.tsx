@@ -1,3 +1,5 @@
+import CopyrightYear from "./CopyrightYear";
+import { getStoreYear } from "@/src/lib/storeClock";
 import { STORE_WHATSAPP_DISPLAY, STORE_TELEPHONE_URI, buildStoreWhatsAppUrl } from "@/src/lib/storeWhatsApp";
 import {
   InstagramIcon,
@@ -94,7 +96,7 @@ export default function Footer() {
         </nav>
 
         <div className="mt-6 text-gray-300 text-xs">
-          © {new Date().getFullYear()} Ultimate Collections.
+          © <CopyrightYear initialYear={getStoreYear()} /> Ultimate Collections.
           All Rights Reserved.
         </div>
       </div>
